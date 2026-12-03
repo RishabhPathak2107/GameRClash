@@ -28,9 +28,12 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.database.FirebaseDatabase;
+import android.os.Handler;
+import android.os.Looper;
 import com.tournaments.chachhaesports.Models.Match_model;
 import com.tournaments.chachhaesports.R;
 import com.tournaments.chachhaesports.details;
+import com.tournaments.chachhaesports.utils.TimeUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -87,6 +90,9 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
         holder.prizepool.setText(model.getPrizepool());
         holder.perkill.setText(model.getPerkill());
         holder.entryfee.setText(model.getEntryfee());
+
+        // ✅ Live Remaining Time Countdown
+        holder.bindTime(model.getDate());
 
         // ✅ IMAGE LOAD FROM URL (GLIDE)
         String imageUrl = model.getImage();
@@ -277,12 +283,20 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
         return mlist.size();
     }
 
+    @Override
+    public void onViewRecycled(@NonNull holder holder) {
+        super.onViewRecycled(holder);
+        holder.stopCountdown();
+    }
+
     class holder extends RecyclerView.ViewHolder {
 
         ProgressBar progressBar;
-        TextView type, map, title, date, prizepool, perkill, entryfee, cUser, tUser, available;
+        TextView type, map, title, date, tvRemainingTime, prizepool, perkill, entryfee, cUser, tUser, available;
         Button joinBtn;
         ImageView matchImage;
+        private final Handler handler = new Handler(Looper.getMainLooper());
+        private Runnable countdownRunnable;
 
         public holder(@NonNull View itemView) {
             super(itemView);
@@ -290,6 +304,7 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
             map = itemView.findViewById(R.id.map);
             title = itemView.findViewById(R.id.title);
             date = itemView.findViewById(R.id.date);
+            tvRemainingTime = itemView.findViewById(R.id.tvRemainingTime);
             prizepool = itemView.findViewById(R.id.prizepool);
             perkill = itemView.findViewById(R.id.perkill);
             entryfee = itemView.findViewById(R.id.entryfee);
@@ -299,6 +314,34 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
             available = itemView.findViewById(R.id.available);
             progressBar = itemView.findViewById(R.id.progressBar);
             matchImage = itemView.findViewById(R.id.matchImage);
+        }
+
+        void stopCountdown() {
+            if (countdownRunnable != null) {
+                handler.removeCallbacks(countdownRunnable);
+            }
+        }
+
+        void bindTime(String dateStr) {
+            stopCountdown();
+            if (tvRemainingTime == null) return;
+
+            long matchTimeMs = TimeUtils.parseMatchTime(dateStr);
+            if (matchTimeMs > 0) {
+                countdownRunnable = new Runnable() {
+                    @Override
+                    public void run() {
+                        String remaining = TimeUtils.getRemainingTimeString(matchTimeMs);
+                        tvRemainingTime.setText(remaining);
+                        if (remaining.startsWith("Starts in:")) {
+                            handler.postDelayed(this, 1000);
+                        }
+                    }
+                };
+                handler.post(countdownRunnable);
+            } else {
+                tvRemainingTime.setText("Time: " + (dateStr != null ? dateStr : "N/A"));
+            }
         }
     }
 }

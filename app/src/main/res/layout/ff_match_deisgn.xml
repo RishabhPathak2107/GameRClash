@@ -56,6 +56,16 @@
                     android:text="Time: 08/06/2025 at 10:45 PM"
                     android:textColor="#888888"
                     android:textSize="12dp" />
+
+                <TextView
+                    android:id="@+id/tvRemainingTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Starts in: --:--:--"
+                    android:textColor="#E11D48"
+                    android:textSize="12dp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout

@@ -42,11 +42,17 @@ import com.tournaments.chachhaesports.Models.txnModel;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
+import android.os.Handler;
+import android.os.Looper;
+import com.tournaments.chachhaesports.utils.TimeUtils;
+
 import java.util.*;
 
 public class details extends AppCompatActivity {
 
-    private TextView title, type, map, entryfee, date, totalReward, perkill, totalPrize, roomTxt,roomId,roomPass;
+    private TextView title, type, map, entryfee, date, tvRemainingTime, totalReward, perkill, totalPrize, roomTxt,roomId,roomPass;
+    private Handler countdownHandler = new Handler(Looper.getMainLooper());
+    private Runnable countdownRunnable;
     private Button joinButton;
     private ImageView matchImage;
     private LinearLayout idlayout, passlayout;
@@ -71,6 +77,7 @@ public class details extends AppCompatActivity {
         map = findViewById(R.id.map);
         entryfee = findViewById(R.id.entryfee);
         date = findViewById(R.id.date);
+        tvRemainingTime = findViewById(R.id.tvRemainingTime);
         totalReward = findViewById(R.id.totalReward);
         perkill = findViewById(R.id.perkill);
         totalPrize = findViewById(R.id.totalPrize);
@@ -110,7 +117,9 @@ public class details extends AppCompatActivity {
         type.setText(getIntent().getStringExtra("type"));
         map.setText(getIntent().getStringExtra("map"));
         entryfee.setText(getIntent().getStringExtra("entryfee"));
-        date.setText(getIntent().getStringExtra("date"));
+        String matchDateStr = getIntent().getStringExtra("date");
+        date.setText(matchDateStr);
+        startCountdown(matchDateStr);
         totalReward.setText(getIntent().getStringExtra("prizepool"));
         perkill.setText(getIntent().getStringExtra("perkill"));
         totalPrize.setText(getIntent().getStringExtra("totalPrize"));
@@ -620,6 +629,34 @@ public class details extends AppCompatActivity {
 
     }
 
+
+    private void startCountdown(String dateStr) {
+        if (tvRemainingTime == null || dateStr == null) return;
+        long matchTimeMs = TimeUtils.parseMatchTime(dateStr);
+        if (matchTimeMs > 0) {
+            countdownRunnable = new Runnable() {
+                @Override
+                public void run() {
+                    String remaining = TimeUtils.getRemainingTimeString(matchTimeMs);
+                    tvRemainingTime.setText(remaining);
+                    if (remaining.startsWith("Starts in:")) {
+                        countdownHandler.postDelayed(this, 1000);
+                    }
+                }
+            };
+            countdownHandler.post(countdownRunnable);
+        } else {
+            tvRemainingTime.setText("Time: " + dateStr);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (countdownRunnable != null) {
+            countdownHandler.removeCallbacks(countdownRunnable);
+        }
+    }
 
     private String generateRandomTxnId(int length) {
         String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";

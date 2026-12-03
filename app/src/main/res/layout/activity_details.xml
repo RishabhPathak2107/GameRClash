@@ -221,6 +221,16 @@
                     android:text="09/06/2025 at 10:15 PM"
                     android:textSize="14dp"
                     android:textColor="#444444" />
+
+                <TextView
+                    android:id="@+id/tvRemainingTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Starts in: --:--:--"
+                    android:textSize="14dp"
+                    android:textColor="#E11D48"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Prize Header -->
