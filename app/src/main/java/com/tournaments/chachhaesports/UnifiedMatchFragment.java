@@ -204,9 +204,15 @@ public class UnifiedMatchFragment extends Fragment {
             public void onDataChange(@NonNull DataSnapshot categorySnapshot) {
                 for (DataSnapshot snap : categorySnapshot.getChildren()) {
                     String matchId = snap.getKey();
-                    Boolean isActive = snap.getValue(Boolean.class);
+                    Object val = snap.getValue();
+                    boolean isActive = false;
+                    if (val instanceof Boolean) {
+                        isActive = (Boolean) val;
+                    } else if (val != null) {
+                        isActive = true;
+                    }
 
-                    if (Boolean.TRUE.equals(isActive) && matchId != null) {
+                    if (isActive && matchId != null) {
                         FirebaseDatabase.getInstance().getReference("All_Matches").child(matchId)
                                 .addListenerForSingleValueEvent(new ValueEventListener() {
                                     @Override

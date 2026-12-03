@@ -43,17 +43,19 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         holder.status.setText(model.getStatus());
         holder.txnId.setText("#id: " + model.getId());
 
-        // ✅ Optional: Status color
-        switch (model.getStatus().toLowerCase()) {
-            case "success":
-                holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_success_bg));
-                break;
-            case "pending":
-                holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_pending_bg));
-                break;
-            case "failed":
-                holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_failed_bg));
-                break;
+        // ✅ Optional: Status color safely checked
+        if (model.getStatus() != null) {
+            switch (model.getStatus().toLowerCase()) {
+                case "success":
+                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_success_bg));
+                    break;
+                case "pending":
+                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_pending_bg));
+                    break;
+                case "failed":
+                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_failed_bg));
+                    break;
+            }
         }
     }
 
