@@ -21,19 +21,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:text="+ ₹50"
         android:textColor="#10B981"
-        android:textSize="26sp"
+        android:textSize="24sp"
         android:textStyle="bold" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginVertical="14dp"
+        android:layout_marginVertical="12dp"
         android:background="#333333" />
 
-    <!-- Reason / Title -->
+    <!-- Reason -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,7 +43,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Reason:"
+            android:text="Description:"
             android:textColor="#AAAAAA"
             android:textSize="13sp" />
 
@@ -51,42 +51,113 @@
             android:id="@+id/dialogReason"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Add to Wallet"
+            android:text="Match Entry"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Wallet Type -->
+    <!-- Separate Wallet Breakdown Sections -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Wallet Breakdown"
+        android:textColor="#F59E0B"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- Deposit Section -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="8dp"
+        android:background="#1E293B"
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Wallet Used:"
-            android:textColor="#AAAAAA"
+            android:text="💳 Deposit Balance"
+            android:textColor="#FFFFFF"
             android:textSize="13sp" />
 
         <TextView
-            android:id="@+id/dialogWalletType"
+            android:id="@+id/dialogDeposit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Deposit Balance"
+            android:text="₹ 0.0"
+            android:textColor="#38BDF8"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Winning Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="#1E293B"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🏆 Winning Balance"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/dialogWinning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₹ 0.0"
+            android:textColor="#10B981"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Bonus Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="#1E293B"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🎁 Bonus Balance"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/dialogBonus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₹ 0.0"
             android:textColor="#F59E0B"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="12dp"
+        android:background="#333333" />
+
     <!-- Exact Time -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
         android:orientation="horizontal">
 
         <TextView
@@ -95,31 +166,31 @@
             android:layout_weight="1"
             android:text="Exact Date &amp; Time:"
             android:textColor="#AAAAAA"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/dialogTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="25 Oct 2025 at 08:30 PM"
+            android:text="25 Oct 2025, 08:30:15 PM"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <!-- Txn ID -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Txn ID:"
+            android:text="Transaction ID:"
             android:textColor="#AAAAAA"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/dialogTxnId"
@@ -127,14 +198,14 @@
             android:layout_height="wrap_content"
             android:text="#TXN123456"
             android:textColor="#CCCCCC"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <!-- Status -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
 
         <TextView
@@ -143,7 +214,7 @@
             android:layout_weight="1"
             android:text="Status:"
             android:textColor="#AAAAAA"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/dialogStatus"
@@ -151,18 +222,18 @@
             android:layout_height="wrap_content"
             android:background="@drawable/status_success_bg"
             android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
+            android:paddingVertical="2dp"
             android:text="Success"
             android:textColor="#FFFFFF"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnCloseDialog"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="20dp"
+        android:layout_height="42dp"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#374151"
         android:text="Close"
         android:textColor="#FFFFFF"

@@ -99,24 +99,6 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         return amount.replace("+", "").replace("-", "").replace("₹", "").trim();
     }
 
-    private String inferWalletType(txnModel model) {
-        if (model.getWalletType() != null && !model.getWalletType().trim().isEmpty()) {
-            return model.getWalletType();
-        }
-        String reasonLower = model.getReason() != null ? model.getReason().toLowerCase() : "";
-        if (reasonLower.contains("join") || reasonLower.contains("entry")) {
-            return "Deposit / Winning Wallet";
-        } else if (reasonLower.contains("withdraw")) {
-            return "Winning Wallet";
-        } else if (reasonLower.contains("won") || reasonLower.contains("winning")) {
-            return "Winning Wallet";
-        } else if (reasonLower.contains("refer") || reasonLower.contains("bonus")) {
-            return "Bonus Wallet";
-        } else {
-            return "Deposit Wallet";
-        }
-    }
-
     private void showTransactionDetailsDialog(txnModel model, boolean isSub, String cleanAmount) {
         AlertDialog.Builder builder = new AlertDialog.Builder(mContext);
         View dialogView = LayoutInflater.from(mContext).inflate(R.layout.dialog_transaction_details, null);
@@ -129,7 +111,9 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
 
         TextView tvDialogAmount = dialogView.findViewById(R.id.dialogAmount);
         TextView tvDialogReason = dialogView.findViewById(R.id.dialogReason);
-        TextView tvDialogWalletType = dialogView.findViewById(R.id.dialogWalletType);
+        TextView tvDialogDeposit = dialogView.findViewById(R.id.dialogDeposit);
+        TextView tvDialogWinning = dialogView.findViewById(R.id.dialogWinning);
+        TextView tvDialogBonus = dialogView.findViewById(R.id.dialogBonus);
         TextView tvDialogTime = dialogView.findViewById(R.id.dialogTime);
         TextView tvDialogTxnId = dialogView.findViewById(R.id.dialogTxnId);
         TextView tvDialogStatus = dialogView.findViewById(R.id.dialogStatus);
@@ -145,7 +129,9 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         }
 
         tvDialogReason.setText(model.getReason() != null ? model.getReason() : "Transaction");
-        tvDialogWalletType.setText(inferWalletType(model));
+        tvDialogDeposit.setText("₹ " + model.getDepositUsed());
+        tvDialogWinning.setText("₹ " + model.getWinningUsed());
+        tvDialogBonus.setText("₹ " + model.getBonusUsed());
 
         // Exact Date & Time
         if (model.getTimestamp() > 0) {
