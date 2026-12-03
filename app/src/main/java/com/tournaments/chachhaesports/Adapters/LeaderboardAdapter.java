@@ -78,6 +78,12 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
 
         String profileUrl = model.getProfileImg();
         if (profileUrl != null && !profileUrl.isEmpty()) {
+            if (context instanceof android.app.Activity) {
+                android.app.Activity act = (android.app.Activity) context;
+                if (act.isFinishing() || act.isDestroyed()) {
+                    return;
+                }
+            }
             Glide.with(context)
                     .load(profileUrl)
                     .placeholder(R.drawable.sample_avatar)

@@ -122,11 +122,13 @@ public class profile extends AppCompatActivity {
                         profileUrl = snapshot.child("profile").getValue(String.class);
                     }
                     if (profileUrl != null && !profileUrl.isEmpty()) {
-                        Glide.with(profile.this)
-                                .load(profileUrl)
-                                .placeholder(R.drawable.user)
-                                .error(R.drawable.user)
-                                .into(profileImage);
+                        if (!isFinishing() && !isDestroyed()) {
+                            Glide.with(profile.this)
+                                    .load(profileUrl)
+                                    .placeholder(R.drawable.user)
+                                    .error(R.drawable.user)
+                                    .into(profileImage);
+                        }
                     }
                 }
             }

@@ -122,7 +122,7 @@ public class leaderboard extends AppCompatActivity {
                     firstName.setText(first.getName());
                     firstScore.setText(first.getTotal_coins() + " pts");
                     String profileUrl = first.getProfileImg();
-                    if (profileUrl != null && !profileUrl.isEmpty()) {
+                    if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank1Img);
                     } else {
                         rank1Img.setImageResource(R.drawable.sample_avatar);
@@ -139,7 +139,7 @@ public class leaderboard extends AppCompatActivity {
                     secondName.setText(second.getName());
                     secondScore.setText(second.getTotal_coins() + " pts");
                     String profileUrl = second.getProfileImg();
-                    if (profileUrl != null && !profileUrl.isEmpty()) {
+                    if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank2Img);
                     } else {
                         rank2Img.setImageResource(R.drawable.sample_avatar);
@@ -155,7 +155,7 @@ public class leaderboard extends AppCompatActivity {
                     thirdName.setText(third.getName());
                     thirdScore.setText(third.getTotal_coins() + " pts");
                     String profileUrl = third.getProfileImg();
-                    if (profileUrl != null && !profileUrl.isEmpty()) {
+                    if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank3Img);
                     } else {
                         rank3Img.setImageResource(R.drawable.sample_avatar);
