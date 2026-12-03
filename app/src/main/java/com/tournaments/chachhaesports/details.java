@@ -605,7 +605,7 @@ public class details extends AppCompatActivity {
         model.setDepositUsed(String.valueOf(usedDeposit));
         model.setWinningUsed(String.valueOf(usedWinnings));
         model.setBonusUsed(String.valueOf(usedBonus));
-        model.setWalletType(String.format(Locale.getDefault(), "Deposit: ₹%.1f | Winning: ₹%.1f | Bonus: ₹%.1f", usedDeposit, usedWinnings, usedBonus));
+        model.setWalletType(String.format(Locale.getDefault(), "Deposit: %.1f | Winning: %.1f | Bonus: %.1f", usedDeposit, usedWinnings, usedBonus));
         model.setTimestamp(System.currentTimeMillis());
         ref.child(timestampKey).setValue(model);
 

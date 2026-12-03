@@ -36,7 +36,7 @@
                 android:id="@+id/withdrawAmount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Amount: ₹50"
+                android:text="Amount: 50"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#333333"

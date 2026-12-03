@@ -99,7 +99,7 @@ public class refer_earn extends AppCompatActivity {
         // 🔗 Share Refer Code
         referBtn.setOnClickListener(v -> {
             String shareText = "Addicted to Games? Want to make some cash out of it ?? Try out Chachha Esports, esport platform. Join daily matches & Get Rewared on Each Kill you score. Get Huge Prize on Winnings. Just Download Chachha Esports Android App & Register using the Promocode given Below to Get 5 bonus coins as newbie signup\n\n"
-                    + "Use my referral code: " + username + " to get ₹5 bonus!\n\n" +
+                    + "Use my referral code: " + username + " to get 5 bonus!\n\n" +
                     "Download now: " + link;
 
             Intent intent = new Intent(Intent.ACTION_SEND);

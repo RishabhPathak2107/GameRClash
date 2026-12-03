@@ -1,6 +1,8 @@
 package com.tournaments.chachhaesports.Adapters;
 
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
@@ -8,11 +10,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.tournaments.chachhaesports.Models.txnModel;
 import com.tournaments.chachhaesports.R;
 
@@ -22,6 +25,15 @@ import java.util.Date;
 import java.util.Locale;
 
 public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
+
+    private static final String GREEN = "#10B981";
+    private static final String GREEN_BG = "#2610B981";
+    private static final String RED = "#EF4444";
+    private static final String RED_BG = "#26EF4444";
+    private static final String AMBER = "#F59E0B";
+    private static final String AMBER_BG = "#26F59E0B";
+    private static final String BLUE = "#38BDF8";
+
     private final ArrayList<txnModel> mlist;
     private final Context mContext;
 
@@ -43,41 +55,66 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
 
         holder.date.setText(model.getDate());
         holder.reason.setText(model.getReason() != null ? model.getReason() : "Transaction");
-        holder.status.setText(model.getStatus() != null ? model.getStatus() : "Success");
         holder.txnId.setText("#id: " + (model.getId() != null ? model.getId() : "N/A"));
 
-        // Clean compound drawables from amount view so formatted "+ ₹10" text looks clean
-        holder.amount.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        // Rupee drawable (XML me bhi hai, safe side ke liye)
+        holder.amount.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.rupee16, 0);
+        holder.amount.setCompoundDrawablePadding(4);
 
         boolean isSub = isSubtractTransaction(model);
         String cleanAmountStr = cleanAmountText(model.getAmount());
 
-        if (isSub) {
-            holder.amount.setText("- ₹" + cleanAmountStr);
-            holder.amount.setTextColor(Color.parseColor("#EF4444")); // Red
-        } else {
-            holder.amount.setText("+ ₹" + cleanAmountStr);
-            holder.amount.setTextColor(Color.parseColor("#10B981")); // Green
-        }
+        // Amount + icon (credit / debit)
+        holder.amount.setText((isSub ? "- " : "+ ") + cleanAmountStr);
+        applyDirectionStyle(holder.iconCard, holder.icon, holder.amount, isSub);
 
-        // Status badge color
-        if (model.getStatus() != null) {
-            switch (model.getStatus().toLowerCase()) {
-                case "success":
-                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_success_bg));
-                    break;
-                case "pending":
-                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_pending_bg));
-                    break;
-                case "failed":
-                    holder.status.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_failed_bg));
-                    break;
-            }
-        }
+        // Status chip
+        String statusStr = model.getStatus() != null ? model.getStatus() : "Success";
+        applyStatusStyle(holder.statusCard, holder.status, statusStr);
 
-        // Click Popup Dialog
+        // Click -> details dialog
         holder.itemView.setOnClickListener(v -> showTransactionDetailsDialog(model, isSub, cleanAmountStr));
     }
+
+    // ---------- Styling helpers ----------
+
+    private void applyStatusStyle(MaterialCardView card, TextView tv, String status) {
+        String textColor;
+        String bgColor;
+        switch (status.toLowerCase()) {
+            case "pending":
+                textColor = AMBER;
+                bgColor = AMBER_BG;
+                break;
+            case "failed":
+                textColor = RED;
+                bgColor = RED_BG;
+                break;
+            default: // success
+                textColor = GREEN;
+                bgColor = GREEN_BG;
+                break;
+        }
+        card.setCardBackgroundColor(Color.parseColor(bgColor));
+        tv.setTextColor(Color.parseColor(textColor));
+        tv.setText("● " + status);
+    }
+
+    private void applyDirectionStyle(MaterialCardView iconCard, TextView icon, TextView amount, boolean isSub) {
+        if (isSub) {
+            icon.setText("↑");
+            icon.setTextColor(Color.parseColor(RED));
+            iconCard.setCardBackgroundColor(Color.parseColor(RED_BG));
+            if (amount != null) amount.setTextColor(Color.parseColor(RED));
+        } else {
+            icon.setText("↓");
+            icon.setTextColor(Color.parseColor(GREEN));
+            iconCard.setCardBackgroundColor(Color.parseColor(GREEN_BG));
+            if (amount != null) amount.setTextColor(Color.parseColor(GREEN));
+        }
+    }
+
+    // ---------- Logic ----------
 
     private boolean isSubtractTransaction(txnModel model) {
         if (model.getAmount() != null) {
@@ -96,8 +133,10 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
 
     private String cleanAmountText(String amount) {
         if (amount == null) return "0";
-        return amount.replace("+", "").replace("-", "").replace("₹", "").trim();
+        return amount.replace("+", "").replace("-", "").trim();
     }
+
+    // ---------- Dialog ----------
 
     private void showTransactionDetailsDialog(txnModel model, boolean isSub, String cleanAmount) {
         AlertDialog.Builder builder = new AlertDialog.Builder(mContext);
@@ -106,6 +145,7 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
 
         AlertDialog dialog = builder.create();
         if (dialog.getWindow() != null) {
+            // Rounded card ke peeche default background na dikhe
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
 
@@ -117,45 +157,69 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         TextView tvDialogTime = dialogView.findViewById(R.id.dialogTime);
         TextView tvDialogTxnId = dialogView.findViewById(R.id.dialogTxnId);
         TextView tvDialogStatus = dialogView.findViewById(R.id.dialogStatus);
+        TextView tvDialogIcon = dialogView.findViewById(R.id.dialogIcon);
+        MaterialCardView cardDialogIcon = dialogView.findViewById(R.id.dialogIconCard);
+        MaterialCardView cardDialogStatus = dialogView.findViewById(R.id.dialogStatusCard);
         Button btnClose = dialogView.findViewById(R.id.btnCloseDialog);
 
-        // Amount & Color
-        if (isSub) {
-            tvDialogAmount.setText("- ₹" + cleanAmount);
-            tvDialogAmount.setTextColor(Color.parseColor("#EF4444"));
-        } else {
-            tvDialogAmount.setText("+ ₹" + cleanAmount);
-            tvDialogAmount.setTextColor(Color.parseColor("#10B981"));
-        }
+        // Amount + hero icon
+        tvDialogAmount.setText((isSub ? "- " : "+ ") + cleanAmount);
+        applyDirectionStyle(cardDialogIcon, tvDialogIcon, tvDialogAmount, isSub);
 
         tvDialogReason.setText(model.getReason() != null ? model.getReason() : "Transaction");
-        tvDialogDeposit.setText("₹ " + model.getDepositUsed());
-        tvDialogWinning.setText("₹ " + model.getWinningUsed());
-        tvDialogBonus.setText("₹ " + model.getBonusUsed());
 
-        // Exact Date & Time
+        // Wallet breakdown
+        double depVal = parseSafe(model.getDepositUsed());
+        double winVal = parseSafe(model.getWinningUsed());
+        double bonVal = parseSafe(model.getBonusUsed());
+
+        if (isSub) {
+            tvDialogDeposit.setText(depVal > 0 ? "- " + model.getDepositUsed() : "0.0");
+            tvDialogDeposit.setTextColor(Color.parseColor(depVal > 0 ? RED : BLUE));
+
+            tvDialogWinning.setText(winVal > 0 ? "- " + model.getWinningUsed() : "0.0");
+            tvDialogWinning.setTextColor(Color.parseColor(winVal > 0 ? RED : GREEN));
+
+            tvDialogBonus.setText(bonVal > 0 ? "- " + model.getBonusUsed() : "0.0");
+            tvDialogBonus.setTextColor(Color.parseColor(bonVal > 0 ? RED : AMBER));
+        } else {
+            tvDialogDeposit.setText(depVal > 0 ? "+ " + model.getDepositUsed() : "0.0");
+            tvDialogDeposit.setTextColor(Color.parseColor(depVal > 0 ? GREEN : BLUE));
+
+            tvDialogWinning.setText(winVal > 0 ? "+ " + model.getWinningUsed() : "0.0");
+            tvDialogWinning.setTextColor(Color.parseColor(GREEN));
+
+            tvDialogBonus.setText(bonVal > 0 ? "+ " + model.getBonusUsed() : "0.0");
+            tvDialogBonus.setTextColor(Color.parseColor(AMBER));
+        }
+
+        // Exact date & time
         if (model.getTimestamp() > 0) {
-            String exactTime = new SimpleDateFormat("dd MMM yyyy, hh:mm:ss a", Locale.getDefault()).format(new Date(model.getTimestamp()));
+            String exactTime = new SimpleDateFormat("dd MMM yyyy, hh:mm:ss a", Locale.getDefault())
+                    .format(new Date(model.getTimestamp()));
             tvDialogTime.setText(exactTime);
         } else {
             tvDialogTime.setText(model.getDate() != null ? model.getDate() : "N/A");
         }
 
-        tvDialogTxnId.setText("#" + (model.getId() != null ? model.getId() : "N/A"));
+        // Txn id + copy
+        final String txnIdText = model.getId() != null ? model.getId() : "N/A";
+        tvDialogTxnId.setText("#" + txnIdText);
 
+        // Status chip
         String statusStr = model.getStatus() != null ? model.getStatus() : "Success";
-        tvDialogStatus.setText(statusStr);
-
-        if (statusStr.equalsIgnoreCase("Pending")) {
-            tvDialogStatus.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_pending_bg));
-        } else if (statusStr.equalsIgnoreCase("Failed")) {
-            tvDialogStatus.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_failed_bg));
-        } else {
-            tvDialogStatus.setBackground(ContextCompat.getDrawable(mContext, R.drawable.status_success_bg));
-        }
+        applyStatusStyle(cardDialogStatus, tvDialogStatus, statusStr);
 
         btnClose.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
+    }
+
+    private double parseSafe(String value) {
+        try {
+            return Double.parseDouble(value);
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     @Override
@@ -164,7 +228,8 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
     }
 
     class holder extends RecyclerView.ViewHolder {
-        TextView date, reason, amount, status, txnId;
+        TextView date, reason, amount, status, txnId, icon;
+        MaterialCardView statusCard, iconCard;
 
         public holder(@NonNull View itemView) {
             super(itemView);
@@ -173,6 +238,9 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
             amount = itemView.findViewById(R.id.amount);
             status = itemView.findViewById(R.id.status);
             txnId = itemView.findViewById(R.id.id);
+            icon = itemView.findViewById(R.id.icon);
+            statusCard = itemView.findViewById(R.id.statusCard);
+            iconCard = itemView.findViewById(R.id.iconCard);
         }
     }
 }

@@ -33,7 +33,14 @@ public class txnModel {
     }
 
     public String getDepositUsed() {
-        return depositUsed != null && !depositUsed.trim().isEmpty() ? depositUsed : "0.0";
+        if (depositUsed != null && !depositUsed.trim().isEmpty() && !depositUsed.equals("0.0") && !depositUsed.equals("0")) {
+            return depositUsed;
+        }
+        String r = reason != null ? reason.toLowerCase() : "";
+        if (r.contains("add") || r.contains("deposit") || r.contains("join") || r.contains("entry")) {
+            return amount != null ? amount : "0.0";
+        }
+        return "0.0";
     }
 
     public void setDepositUsed(String depositUsed) {
@@ -41,7 +48,14 @@ public class txnModel {
     }
 
     public String getWinningUsed() {
-        return winningUsed != null && !winningUsed.trim().isEmpty() ? winningUsed : "0.0";
+        if (winningUsed != null && !winningUsed.trim().isEmpty() && !winningUsed.equals("0.0") && !winningUsed.equals("0")) {
+            return winningUsed;
+        }
+        String r = reason != null ? reason.toLowerCase() : "";
+        if (r.contains("won") || r.contains("winning") || r.contains("withdraw") || r.contains("refund")) {
+            return amount != null ? amount : "0.0";
+        }
+        return "0.0";
     }
 
     public void setWinningUsed(String winningUsed) {
@@ -49,7 +63,14 @@ public class txnModel {
     }
 
     public String getBonusUsed() {
-        return bonusUsed != null && !bonusUsed.trim().isEmpty() ? bonusUsed : "0.0";
+        if (bonusUsed != null && !bonusUsed.trim().isEmpty() && !bonusUsed.equals("0.0") && !bonusUsed.equals("0")) {
+            return bonusUsed;
+        }
+        String r = reason != null ? reason.toLowerCase() : "";
+        if (r.contains("bonus") || r.contains("refer")) {
+            return amount != null ? amount : "0.0";
+        }
+        return "0.0";
     }
 
     public void setBonusUsed(String bonusUsed) {

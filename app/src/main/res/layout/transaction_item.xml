@@ -1,170 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Single-file list item: no extra drawables needed (only your existing @drawable/rupee16).
+     Requires Material Components theme (Theme.Material3.* / Theme.MaterialComponents.*). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_marginHorizontal="9dp"
+    android:layout_marginHorizontal="10dp"
     android:layout_marginTop="7dp"
     android:layout_marginBottom="5dp"
-    android:paddingBottom="3dp">
+    app:cardBackgroundColor="#111827"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#1F2937"
+    app:strokeWidth="1dp">
 
-    <!-- DATE HEADER -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="38dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
-        android:background="@drawable/txnupper">
-
-        <TextView
-            android:id="@+id/date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="19-12-2021"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <!-- MAIN CARD -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp"
-        android:paddingTop="8dp"
-        android:background="@drawable/transaction_card_bg">
+        android:orientation="vertical">
 
-        <!-- TOP SECTION -->
+        <!-- DATE HEADER + STATUS -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="#0B1220"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp">
 
-            <!-- TRANSACTION REASON -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📅"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="19-12-2021"
+                android:textColor="#9CA3AF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Status chip -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/statusCard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#26F59E0B"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp">
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="● Pending"
+                    android:textColor="#F59E0B"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- MAIN BODY -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <!-- Icon -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/iconCard"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                app:cardBackgroundColor="#2610B981"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+
+                <TextView
+                    android:id="@+id/icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="↓"
+                    android:textColor="#10B981"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Reason + Txn ID -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="TRANSACTION TYPE"
-                    android:textColor="#999999"
-                    android:textSize="9sp"
-                    android:letterSpacing="0.08" />
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/reason"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Add to Wallet"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
+                    android:ellipsize="end"
                     android:maxLines="2"
-                    android:ellipsize="end" />
-
-            </LinearLayout>
-
-            <!-- AMOUNT -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="end|center_vertical"
-                android:layout_marginStart="10dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="AMOUNT"
-                    android:textColor="#999999"
-                    android:textSize="9sp"
-                    android:letterSpacing="0.08" />
-
-                <TextView
-                    android:id="@+id/amount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="10"
-                    android:drawableRight="@drawable/rupee16"
-                    android:drawablePadding="5dp"
-                    android:gravity="center_vertical"
-                    android:textColor="#00FF00"
-                    android:textSize="19sp"
+                    android:text="Add to Wallet"
+                    android:textColor="#F9FAFB"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- DIVIDER -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="10dp"
-            android:background="#30FFFFFF" />
-
-        <!-- BOTTOM SECTION -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <!-- TRANSACTION ID -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="TRANSACTION ID"
-                    android:textColor="#888888"
-                    android:textSize="9sp"
-                    android:letterSpacing="0.06" />
 
                 <TextView
                     android:id="@+id/id"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="#id: PCCR19361"
-                    android:textColor="#CCCCCC"
-                    android:textSize="11sp"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="middle"
                     android:maxLines="1"
-                    android:ellipsize="middle" />
-
+                    android:text="#id: PCCR19361"
+                    android:textColor="#6B7280"
+                    android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- STATUS -->
+            <!-- Amount -->
             <TextView
-                android:id="@+id/status"
+                android:id="@+id/amount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/status_pending_bg"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp"
-                android:text="Pending"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:layout_marginStart="10dp"
+                android:drawableEnd="@drawable/rupee16"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:text="+ 10"
+                android:textColor="#10B981"
+                android:textSize="19sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
     </LinearLayout>
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

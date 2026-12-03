@@ -79,7 +79,7 @@ public class Payment extends AppCompatActivity {
         // Get data from intent
         amount = getIntent().getStringExtra("amount");
         if (amount == null) amount = "0";
-        amountText.setText("₹ " + amount);
+        amountText.setText(" " + amount);
 
         // Fetch App Details for UPI
         fetchAppDetails();
@@ -209,7 +209,7 @@ public class Payment extends AppCompatActivity {
                                         // Save transaction with status "success"
                                         addTransactionToFirebase(uid, String.valueOf(finalAmount), "Add Money", utr, "success");
 
-                                        // Check and award First Add Money bonus (₹5) + Referrer bonus (₹5) upon first verified add money
+                                        // Check and award First Add Money bonus (5) + Referrer bonus (5) upon first verified add money
                                         checkAndAwardFirstAddMoneyAndReferrer(uid);
 
                                         // Remove from utr_ids
@@ -276,7 +276,7 @@ public class Payment extends AppCompatActivity {
                     userRef.child("firstAddMoneyBonusPaid").setValue(true);
                     userRef.child("firstAddBonusPaid").setValue(true);
 
-                    // 1. Award ₹5 First Add Money Bonus to depositing user
+                    // 1. Award 5 First Add Money Bonus to depositing user
                     userRef.child("bonus").addListenerForSingleValueEvent(new ValueEventListener() {
                         @Override
                         public void onDataChange(@NonNull DataSnapshot bonusSnap) {

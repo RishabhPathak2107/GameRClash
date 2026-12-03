@@ -41,7 +41,7 @@ public class WithdrawAdapter extends RecyclerView.Adapter<WithdrawAdapter.ViewHo
         WithdrawModel model = list.get(position);
 
         holder.withdrawType.setText(model.getType().toUpperCase());
-        holder.withdrawDetail.setText("Withdraw ₹" + model.getAmount() + " (" + model.getAmount() + " coins)");
+        holder.withdrawDetail.setText("Withdraw " + model.getAmount() + " (" + model.getAmount() + " coins)");
         holder.withdrawButton.setText((model.getAmount()+" INR"));
 
         if (model.getType().equals("UPI")) {
@@ -53,7 +53,7 @@ public class WithdrawAdapter extends RecyclerView.Adapter<WithdrawAdapter.ViewHo
         holder.layout.setOnClickListener(v -> {
             Intent intent = new Intent(context, WithdrawForm.class);
             intent.putExtra("type", model.getType());       // "upi" or "google_play"
-            intent.putExtra("amount", model.getAmount());   // ₹ value
+            intent.putExtra("amount", model.getAmount());   //  value
             context.startActivity(intent);
         });
     }

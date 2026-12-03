@@ -53,7 +53,7 @@ public class WithdrawForm extends AppCompatActivity {
         amount = getIntent().getIntExtra("amount", 0);
         type = getIntent().getStringExtra("type");
 
-        withdrawAmount.setText("Amount: ₹" + amount);
+        withdrawAmount.setText("Amount: " + amount);
         coinValue.setText("Coins: " + amount);
 
         if (type != null && type.equalsIgnoreCase("UPI")) {
