@@ -572,8 +572,7 @@ public class details extends AppCompatActivity {
                                 String isBonus = (matchCategory != null && matchCategory.equalsIgnoreCase("Bonus Match")) ? "Bonus " : "";
                                 String matchTitle = (title.getText() != null && !title.getText().toString().trim().isEmpty()) ? title.getText().toString().trim() : "Tournament Match";
                                 String reason = "Joined " + isBonus + "Match: " + matchTitle;
-                                String walletBreakdown = String.format(Locale.getDefault(), "Deposit: ₹%.1f | Winning: ₹%.1f | Bonus: ₹%.1f", usedDeposit, usedWinnings, usedBonus);
-                                addTransactionToFirebase(userId, amount, reason, walletBreakdown);
+                                addTransactionToFirebase(userId, amount, reason, usedDeposit, usedWinnings, usedBonus);
 
                             } else {
                                 Toast.makeText(details.this, "Failed to save join info", Toast.LENGTH_SHORT).show();
@@ -593,7 +592,7 @@ public class details extends AppCompatActivity {
         return Math.round(value * 100.0) / 100.0;
     }
 
-    private void addTransactionToFirebase(String userId, String amount, String reason, String walletBreakdown) {
+    private void addTransactionToFirebase(String userId, String amount, String reason, double usedDeposit, double usedWinnings, double usedBonus) {
         DatabaseReference ref = FirebaseDatabase.getInstance()
                 .getReference("transactions")
                 .child(userId);
@@ -603,9 +602,10 @@ public class details extends AppCompatActivity {
         String txnId = generateRandomTxnId(6);
 
         txnModel model = new txnModel(date, reason, amount, txnId, "success");
-        if (walletBreakdown != null && !walletBreakdown.isEmpty()) {
-            model.setWalletType(walletBreakdown);
-        }
+        model.setDepositUsed(String.valueOf(usedDeposit));
+        model.setWinningUsed(String.valueOf(usedWinnings));
+        model.setBonusUsed(String.valueOf(usedBonus));
+        model.setWalletType(String.format(Locale.getDefault(), "Deposit: ₹%.1f | Winning: ₹%.1f | Bonus: ₹%.1f", usedDeposit, usedWinnings, usedBonus));
         model.setTimestamp(System.currentTimeMillis());
         ref.child(timestampKey).setValue(model);
 

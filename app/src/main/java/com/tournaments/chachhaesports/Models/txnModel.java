@@ -6,6 +6,7 @@ public class txnModel {
     private String amount = "0";
     private String status = "success";
     private String txnId = "N/A";
+    private String walletType = "";
     private String depositUsed = "0.0";
     private String winningUsed = "0.0";
     private String bonusUsed = "0.0";
@@ -21,6 +22,14 @@ public class txnModel {
         this.txnId = (txnId != null && !txnId.trim().isEmpty()) ? txnId : "N/A";
         this.status = (status != null && !status.trim().isEmpty()) ? status : "success";
         this.timestamp = System.currentTimeMillis();
+    }
+
+    public String getWalletType() {
+        return walletType != null ? walletType : "";
+    }
+
+    public void setWalletType(String walletType) {
+        this.walletType = walletType != null ? walletType : "";
     }
 
     public String getDepositUsed() {
