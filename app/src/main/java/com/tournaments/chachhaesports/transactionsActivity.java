@@ -93,7 +93,24 @@ public class transactionsActivity extends AppCompatActivity {
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     txnModel txn = ds.getValue(txnModel.class);
                     if (txn != null) {
-                        txnList.add(txn);
+                        if (txn.getReason() == null && ds.child("title").exists()) {
+                            txn.setReason(ds.child("title").getValue(String.class));
+                        }
+                        if (txn.getId() == null) {
+                            txn.setId(ds.getKey());
+                        }
+                        if (ds.child("timestamp").exists()) {
+                            try {
+                                Long ts = ds.child("timestamp").getValue(Long.class);
+                                if (ts != null) txn.setTimestamp(ts);
+                            } catch (Exception ignored) {}
+                        } else if (ds.child("date").exists() && ds.child("date").getValue() instanceof Long) {
+                            try {
+                                Long ts = ds.child("date").getValue(Long.class);
+                                if (ts != null) txn.setTimestamp(ts);
+                            } catch (Exception ignored) {}
+                        }
+                        txnList.add(0, txn); // Show newest transaction at the top
                     }
                 }
                 adapter.notifyDataSetChanged();
