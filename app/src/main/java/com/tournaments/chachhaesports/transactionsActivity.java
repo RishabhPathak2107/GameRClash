@@ -93,22 +93,34 @@ public class transactionsActivity extends AppCompatActivity {
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     txnModel txn = ds.getValue(txnModel.class);
                     if (txn != null) {
-                        if (txn.getReason() == null && ds.child("title").exists()) {
-                            txn.setReason(ds.child("title").getValue(String.class));
+                        if (txn.getReason() == null || txn.getReason().trim().isEmpty() || txn.getReason().equals("Transaction")) {
+                            if (ds.child("title").exists()) {
+                                txn.setReason(ds.child("title").getValue(String.class));
+                            } else if (ds.child("reason").exists()) {
+                                txn.setReason(ds.child("reason").getValue(String.class));
+                            }
                         }
-                        if (txn.getId() == null) {
-                            txn.setId(ds.getKey());
+                        if (txn.getId() == null || txn.getId().trim().isEmpty() || txn.getId().equals("N/A")) {
+                            if (ds.child("txnId").exists()) {
+                                txn.setId(ds.child("txnId").getValue(String.class));
+                            } else {
+                                txn.setId(ds.getKey());
+                            }
                         }
-                        if (ds.child("timestamp").exists()) {
-                            try {
-                                Long ts = ds.child("timestamp").getValue(Long.class);
-                                if (ts != null) txn.setTimestamp(ts);
-                            } catch (Exception ignored) {}
-                        } else if (ds.child("date").exists() && ds.child("date").getValue() instanceof Long) {
-                            try {
-                                Long ts = ds.child("date").getValue(Long.class);
-                                if (ts != null) txn.setTimestamp(ts);
-                            } catch (Exception ignored) {}
+                        if (txn.getTimestamp() <= 0) {
+                            if (ds.child("timestamp").exists()) {
+                                try {
+                                    Long ts = ds.child("timestamp").getValue(Long.class);
+                                    if (ts != null) txn.setTimestamp(ts);
+                                } catch (Exception ignored) {}
+                            } else {
+                                try {
+                                    long keyLong = Long.parseLong(ds.getKey());
+                                    if (keyLong > 1000000000L) {
+                                        txn.setTimestamp(keyLong);
+                                    }
+                                } catch (Exception ignored) {}
+                            }
                         }
                         txnList.add(0, txn); // Show newest transaction at the top
                     }
