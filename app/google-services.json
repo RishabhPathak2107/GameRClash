@@ -1,22 +1,22 @@
 {
   "project_info": {
-    "project_number": "885784629076",
-    "firebase_url": "https://gamerclash-80de3-default-rtdb.firebaseio.com",
-    "project_id": "gamerclash-80de3",
-    "storage_bucket": "gamerclash-80de3.firebasestorage.app"
+    "project_number": "549511017705",
+    "firebase_url": "https://chachha-esports-default-rtdb.firebaseio.com",
+    "project_id": "chachha-esports",
+    "storage_bucket": "chachha-esports.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:885784629076:android:9c9f098c259a32d14902c1",
+        "mobilesdk_app_id": "1:549511017705:android:231287b08e8093f06e6c78",
         "android_client_info": {
-          "package_name": "com.tournaments.gamerclash"
+          "package_name": "com.tournaments.chachhaesports"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA_QfcqHL7jlQsShUqY-FrQuHsC67L-wos"
+          "current_key": "AIzaSyCQG6ObTdHH36qrDTz2MZmISCBzuruHqm0"
         }
       ],
       "services": {

@@ -73,15 +73,14 @@
                 android:textColor="#000000"
                 android:background="@android:color/transparent" />
 
-            <TextView
-                android:id="@+id/tvShowPassword"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Show"
-                android:textSize="14dp"
-                android:textColor="#000000"
-                android:textStyle="bold"
-                android:paddingEnd="16dp" />
+            <ImageView
+                android:id="@+id/ivShowPassword"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_eye"
+                android:padding="8dp"
+                android:layout_marginEnd="8dp"
+                app:tint="#666666" />
         </LinearLayout>
 
         <!-- Forgot Password -->

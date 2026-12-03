@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.tournaments.gamerclash"
+    namespace = "com.tournaments.chachhaesports"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.tournaments.gamerclash"
+        applicationId = "com.tournaments.chachhaesports"
         minSdk = 29
         targetSdk = 35
         versionCode = 1
@@ -78,5 +78,7 @@ dependencies {
     implementation ("com.google.android.gms:play-services-auth:20.7.0")
     implementation ("com.github.bumptech.glide:glide:4.16.0")
     implementation ("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    implementation("com.google.firebase:firebase-storage:21.0.1")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 
 }

@@ -2,6 +2,7 @@
 <LinearLayout
     android:id="@+id/main"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
@@ -33,26 +34,25 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:text="LEADERBOARD"
-                android:textSize="14dp"
-                android:fontFamily="sans-serif-thin"
+                android:text="Leaderboard"
+                android:textSize="18sp"
                 android:textColor="@color/white"
                 android:textStyle="bold" />
         </RelativeLayout>
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Top 3 Players -->
+    <!-- Top 3 Podiums Layout -->
     <LinearLayout
         android:id="@+id/top_three_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="bottom"
-
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
         android:paddingHorizontal="12dp">
 
-        <!-- Rank 2 -->
+        <!-- Rank 2 (Left) -->
         <LinearLayout
             android:id="@+id/rank2_layout"
             android:layout_width="0dp"
@@ -61,64 +61,124 @@
             android:gravity="center"
             android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/rank2_img"
-                android:layout_width="85dp"
-                android:layout_height="85dp"
-                android:src="@drawable/silver" />
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/rank2_img"
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
+                    android:src="@drawable/sample_avatar"
+                    app:civ_border_color="#C0C0C0"
+                    app:civ_border_width="2dp" />
+
+                <TextView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/circle"
+                    android:backgroundTint="#C0C0C0"
+                    android:text="2"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:layout_alignBottom="@id/rank2_img"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="-6dp"/>
+            </RelativeLayout>
 
             <TextView
                 android:id="@+id/second_name"
                 android:text="Jackson"
-                android:textColor="#C0C0C0"
-                android:textSize="14dp"
-                android:layout_marginTop="4dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginTop="12dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"/>
 
             <TextView
                 android:id="@+id/second_score"
-                android:text="1847"
-                android:textColor="#A0A0A0"
-                android:textSize="12dp"
+                android:text="40 pts"
+                android:textColor="#8BC34A"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
         </LinearLayout>
 
-        <!-- Rank 1 -->
+        <!-- Rank 1 (Center - Higher) -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_weight="1.2"
             android:orientation="vertical"
             android:gravity="center"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
 
             <ImageView
-                android:id="@+id/rank1_img"
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:src="@drawable/gold" />
+                android:layout_width="32dp"
+                android:layout_height="24dp"
+                android:src="@drawable/gold"
+                android:layout_marginBottom="-8dp"
+                android:elevation="4dp"
+                android:contentDescription="Crown"/>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/rank1_img"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:src="@drawable/sample_avatar"
+                    app:civ_border_color="#FFD700"
+                    app:civ_border_width="3dp" />
+
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/circle"
+                    android:backgroundTint="#FFD700"
+                    android:text="1"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:layout_alignBottom="@id/rank1_img"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="-6dp"/>
+            </RelativeLayout>
 
             <TextView
                 android:id="@+id/first_name"
                 android:text="Eiden"
-                android:textColor="#FFD700"
+                android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:textSize="16dp"
-                android:layout_marginTop="4dp"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"/>
 
             <TextView
                 android:id="@+id/first_score"
-                android:text="2430"
-                android:textColor="#CCCCCC"
-                android:textSize="14dp"
+                android:text="43 pts"
+                android:textColor="#8BC34A"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
         </LinearLayout>
 
-        <!-- Rank 3 -->
+        <!-- Rank 3 (Right) -->
         <LinearLayout
             android:id="@+id/rank3_layout"
             android:layout_width="0dp"
@@ -127,37 +187,64 @@
             android:gravity="center"
             android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/rank3_img"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
-                android:src="@drawable/bronze" />
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/rank3_img"
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
+                    android:src="@drawable/sample_avatar"
+                    app:civ_border_color="#CD7F32"
+                    app:civ_border_width="2dp" />
+
+                <TextView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="@drawable/circle"
+                    android:backgroundTint="#CD7F32"
+                    android:text="3"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:layout_alignBottom="@id/rank3_img"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="-6dp"/>
+            </RelativeLayout>
 
             <TextView
                 android:id="@+id/third_name"
                 android:text="Emma Aria"
-                android:textColor="#CD7F32"
-                android:textSize="14dp"
-                android:layout_marginTop="4dp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:layout_marginTop="12dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"/>
 
             <TextView
                 android:id="@+id/third_score"
-                android:text="1674"
-                android:textColor="#A0A0A0"
-                android:textSize="12dp"
+                android:text="38 pts"
+                android:textColor="#8BC34A"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- RecyclerView -->
+    <!-- RecyclerView Container Card -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/leaderboard_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp"
-        android:padding="8dp" />
+        android:layout_marginTop="8dp"
+        android:paddingBottom="12dp"
+        android:clipToPadding="false" />
 </LinearLayout>

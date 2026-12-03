@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.tournaments.gamerclash" />
-                  <option name="mobileSdkAppId" value="1:885784629076:android:9c9f098c259a32d14902c1" />
-                  <option name="projectId" value="gamerclash-80de3" />
-                  <option name="projectNumber" value="885784629076" />
+                  <option name="appId" value="com.tournaments.chachhaesports" />
+                  <option name="mobileSdkAppId" value="1:549511017705:android:231287b08e8093f06e6c78" />
+                  <option name="projectId" value="chachha-esports" />
+                  <option name="projectNumber" value="549511017705" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

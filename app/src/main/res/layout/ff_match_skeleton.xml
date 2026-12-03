@@ -2,38 +2,42 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_marginLeft="12dp"
-    android:layout_marginRight="12dp"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
     android:layout_marginTop="12dp"
-    android:background="@drawable/main_bg"
-    android:padding="0dp">
+    android:orientation="vertical"
+    android:background="#FFFFFF">
 
-    <!-- Banner image placeholder -->
+    <!-- Banner Skeleton -->
     <View
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:background="#2E3A59" />
+        android:layout_height="180dp"
+        android:background="#E0E0E0" />
 
+    <!-- Main Content -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingTop="10dp"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:background="#FFFFFF">
 
-        <!-- Top Row: Logo + Title/Date -->
+        <!-- HEADER: LOGO + TITLE + DATE -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <!-- Logo Placeholder -->
             <View
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="#2E3A59"
-                android:layout_marginEnd="12dp" />
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="10dp"
+                android:background="#D6D6D6" />
 
+            <!-- Title + Date -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -41,80 +45,213 @@
                 android:orientation="vertical">
 
                 <View
-                    android:layout_width="180dp"
+                    android:layout_width="190dp"
                     android:layout_height="16dp"
-                    android:background="#2E3A59"
-                    android:layout_marginBottom="6dp" />
+                    android:background="#D6D6D6" />
 
                 <View
-                    android:layout_width="120dp"
-                    android:layout_height="12dp"
-                    android:background="#2E3A59" />
+                    android:layout_width="145dp"
+                    android:layout_height="11dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#E0E0E0" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Stats Row (Prize pool, Per kill, Entry fee) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:weightSum="3">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-                <View android:layout_width="50dp" android:layout_height="10dp" android:background="#2E3A59" android:layout_marginBottom="6dp"/>
-                <View android:layout_width="40dp" android:layout_height="14dp" android:background="#2E3A59"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-                <View android:layout_width="50dp" android:layout_height="10dp" android:background="#2E3A59" android:layout_marginBottom="6dp"/>
-                <View android:layout_width="40dp" android:layout_height="14dp" android:background="#2E3A59"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-                <View android:layout_width="50dp" android:layout_height="10dp" android:background="#2E3A59" android:layout_marginBottom="6dp"/>
-                <View android:layout_width="40dp" android:layout_height="14dp" android:background="#2E3A59"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Bottom Row: Slots progress & Join Button -->
+        <!-- ROW 1: PRIZE POOL / PER KILL / ENTRY FEE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="3">
 
+            <!-- Prize Pool -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="65dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="15dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+
+            <!-- Per Kill -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="55dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="35dp"
+                    android:layout_height="15dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+
+            <!-- Entry Fee -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="60dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="38dp"
+                    android:layout_height="15dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ROW 2: TYPE / VERSION / MAP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <!-- Type -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="35dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+
+            <!-- Version -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="35dp"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+
+            <!-- Map -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="30dp"
+                    android:layout_height="10dp"
+                    android:background="#E0E0E0" />
+
+                <View
+                    android:layout_width="60dp"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="7dp"
+                    android:background="#D6D6D6" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- BOTTOM SECTION: PROGRESS + JOIN -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="30dp">
+
+            <!-- Progress Area -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-                <View android:layout_width="match_parent" android:layout_height="6dp" android:background="#2E3A59" android:layout_marginBottom="6dp"/>
-                <View android:layout_width="100dp" android:layout_height="10dp" android:background="#2E3A59"/>
+
+                <!-- Progress Bar -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:background="#D6D6D6" />
+
+                <!-- Progress Text -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="10dp"
+                        android:layout_weight="1"
+                        android:background="#E0E0E0" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="10dp"
+                        android:layout_weight="1"
+                        android:background="#D6D6D6" />
+                </LinearLayout>
             </LinearLayout>
 
+            <!-- Join Button Placeholder -->
             <View
                 android:layout_width="80dp"
                 android:layout_height="32dp"
-                android:layout_marginStart="20dp"
-                android:background="#2E3A59" />
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="20dp"
+                android:background="#D6D6D6" />
+
         </LinearLayout>
 
     </LinearLayout>
+
 </LinearLayout>

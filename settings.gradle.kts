@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tusk Esport"
+rootProject.name = "Chachha Esports"
 include(":app")
 include(":core")
 

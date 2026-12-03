@@ -26,9 +26,9 @@
                 android:id="@+id/matchImage"
                 android:layout_width="match_parent"
                 android:layout_height="210dp"
-                android:scaleType="centerCrop"
+                android:scaleType="fitCenter"
                 android:src="@drawable/logo"
-                android:background="#E0E0E0" />
+                android:background="#000000" />
 
             <!-- Match Title -->
             <TextView

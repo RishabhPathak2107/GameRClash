@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -17,47 +18,34 @@
         android:text="4"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
+        android:textStyle="bold"
         android:gravity="center"/>
 
-    <ImageView
+    <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/user_img"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
         android:layout_marginHorizontal="12dp"
         android:src="@drawable/sample_avatar"
-        android:background="@drawable/circle"
-        android:scaleType="centerCrop" />
+        app:civ_border_color="#FFFFFF"
+        app:civ_border_width="1dp" />
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Rishabh Pathak"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:id="@+id/username"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="rishabh_ff"
-            android:textColor="#AAAAAA"
-            android:textSize="12sp"/>
-    </LinearLayout>
+        android:text="Marsha Fisher"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"/>
 
     <TextView
         android:id="@+id/total_coins"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/white"
+        android:textColor="#FFFFFF"
         android:textStyle="bold"
-        android:textSize="16sp"
-        android:text="1250"/>
+        android:textSize="15sp"
+        android:text="36 pts"/>
 </LinearLayout>

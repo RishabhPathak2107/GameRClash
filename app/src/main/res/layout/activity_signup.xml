@@ -1,4 +1,5 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:id="@+id/main"
     android:layout_height="match_parent"
@@ -18,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:layout_marginBottom="10dp"
-            android:text="Welcome to,\nGameRClash"
+            android:text="Welcome to,\nChachha Esports"
             android:textColor="#FFFFFF"
             android:textSize="26dp"
             android:textStyle="bold" />
@@ -149,18 +150,20 @@
                 android:textColorHint="#999999"
                 android:textColor="#000000"
                 android:textSize="14dp"
-                android:background="@android:color/transparent" />
+                android:inputType="textPassword"
+                android:background="@android:color/transparent"
+                android:paddingEnd="50dp" />
 
-            <TextView
-                android:id="@+id/tvShowPassword"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="HIDE"
-                android:textColor="#8000FF"
-                android:textSize="14dp"
+            <ImageView
+                android:id="@+id/ivShowPassword"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_eye"
+                android:padding="8dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:layout_marginEnd="16dp"/>
+                android:layout_marginEnd="12dp"
+                app:tint="#666666" />
         </RelativeLayout>
 
         <!-- Promo Code + Apply -->

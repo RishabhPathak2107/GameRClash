@@ -27,6 +27,7 @@
                 tools:ignore="MissingConstraints" />
 
             <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileImg"
                 android:layout_width="96dp"
                 android:layout_height="100dp"
                 android:layout_alignParentStart="true"
