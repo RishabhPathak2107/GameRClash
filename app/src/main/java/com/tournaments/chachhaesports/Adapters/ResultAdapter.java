@@ -67,7 +67,7 @@ public class ResultAdapter extends RecyclerView.Adapter<ResultAdapter.ViewHolder
         holder.date.setText(model.getDate());
         holder.prize.setText(model.getPrizepool());
         holder.perkill.setText( model.getPerkill());
-        holder.entry.setText( model.getEntryfee());
+        holder.entry.setText(com.tournaments.chachhaesports.utils.TimeUtils.formatEntryFee(model.getEntryfee()));
         holder.type.setText(model.getType());
         holder.map.setText(model.getMap());
 
@@ -78,7 +78,7 @@ public class ResultAdapter extends RecyclerView.Adapter<ResultAdapter.ViewHolder
             intent.putExtra("date", model.getDate());
             intent.putExtra("prizepool", model.getPrizepool());
             intent.putExtra("perkill", model.getPerkill());
-            intent.putExtra("entryfee", model.getEntryfee());
+            intent.putExtra("entryfee", com.tournaments.chachhaesports.utils.TimeUtils.formatEntryFee(model.getEntryfee()));
             intent.putExtra("matchId", model.getMatchId()); // Add match ID for Firebase fetch
             context.startActivity(intent);
         });

@@ -116,7 +116,7 @@ public class details extends AppCompatActivity {
         title.setText(getIntent().getStringExtra("title"));
         type.setText(getIntent().getStringExtra("type"));
         map.setText(getIntent().getStringExtra("map"));
-        entryfee.setText(getIntent().getStringExtra("entryfee"));
+        entryfee.setText(TimeUtils.formatEntryFee(getIntent().getStringExtra("entryfee")));
         String matchDateStr = getIntent().getStringExtra("date");
         date.setText(matchDateStr);
         startCountdown(matchDateStr);
@@ -362,16 +362,14 @@ public class details extends AppCompatActivity {
         String feeStr = entryfee.getText().toString().trim();
         double requiredFee;
 
-        if (feeStr.isEmpty()) {
-            Toast.makeText(this, "Entry fee missing", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        try {
-            requiredFee = Double.parseDouble(feeStr);
-        } catch (NumberFormatException e) {
-            Toast.makeText(this, "Invalid entry fee", Toast.LENGTH_SHORT).show();
-            return;
+        if (feeStr.isEmpty() || feeStr.equalsIgnoreCase("Free") || feeStr.equals("0")) {
+            requiredFee = 0.0;
+        } else {
+            try {
+                requiredFee = Double.parseDouble(feeStr);
+            } catch (NumberFormatException e) {
+                requiredFee = 0.0;
+            }
         }
 
         boolean isBonusMatch = (matchCategory != null && matchCategory.equalsIgnoreCase("Bonus Match"));

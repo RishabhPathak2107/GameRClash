@@ -89,7 +89,7 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
         holder.date.setText(model.getDate());
         holder.prizepool.setText(model.getPrizepool());
         holder.perkill.setText(model.getPerkill());
-        holder.entryfee.setText(model.getEntryfee());
+        holder.entryfee.setText(TimeUtils.formatEntryFee(model.getEntryfee()));
 
         // ✅ Live Remaining Time Countdown
         holder.bindTime(model.getDate());
@@ -232,7 +232,7 @@ public class myAdapter extends RecyclerView.Adapter<myAdapter.holder> {
                 intent.putExtra("date", model.getDate());
                 intent.putExtra("prizepool", model.getPrizepool());
                 intent.putExtra("perkill", model.getPerkill());
-                intent.putExtra("entryfee", model.getEntryfee());
+                intent.putExtra("entryfee", TimeUtils.formatEntryFee(model.getEntryfee()));
                 intent.putExtra("totalPrize", model.getTotalPrize());
                 intent.putExtra("matchId", model.getMatchid());
                 intent.putExtra("image_name", model.getImage()); // URL

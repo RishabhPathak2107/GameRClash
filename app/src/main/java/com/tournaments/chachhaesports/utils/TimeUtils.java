@@ -58,4 +58,22 @@ public class TimeUtils {
             return String.format(Locale.getDefault(), "Starts in: %02dh %02dm %02ds", hours, minutes, seconds);
         }
     }
+
+    public static String formatEntryFee(String feeStr) {
+        if (feeStr == null || feeStr.trim().isEmpty() || feeStr.equalsIgnoreCase("0") || feeStr.equalsIgnoreCase("0.0") || feeStr.equalsIgnoreCase("free")) {
+            return "Free";
+        }
+        try {
+            double fee = Double.parseDouble(feeStr.trim());
+            if (fee == 0) {
+                return "Free";
+            }
+            if (fee == (long) fee) {
+                return String.valueOf((long) fee);
+            }
+            return String.valueOf(fee);
+        } catch (Exception e) {
+            return feeStr;
+        }
+    }
 }
