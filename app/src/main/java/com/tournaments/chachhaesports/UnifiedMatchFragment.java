@@ -107,7 +107,7 @@ public class UnifiedMatchFragment extends Fragment {
                                 @Override
                                 public void onDataChange(@NonNull DataSnapshot matchSnap) {
                                     if (matchSnap.exists()) {
-                                        Match_model matchModel = matchSnap.getValue(Match_model.class);
+                                        Match_model matchModel = Match_model.fromSnapshot(matchSnap);
                                         if (matchModel != null) {
                                             matchModel.setMatchid(matchId);
                                             list.add(matchModel);

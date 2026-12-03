@@ -14,21 +14,21 @@ public class txnModel {
 
     public txnModel(String date, String reason, String amount, String txnId, String status) {
         this.date = date;
-        this.reason = reason;
-        this.amount = amount;
-        this.txnId = txnId;
-        this.status = status;
+        this.reason = (reason != null && !reason.trim().isEmpty()) ? reason : "Transaction";
+        this.amount = (amount != null && !amount.trim().isEmpty()) ? amount : "0";
+        this.txnId = (txnId != null && !txnId.trim().isEmpty()) ? txnId : "N/A";
+        this.status = (status != null && !status.trim().isEmpty()) ? status : "success";
         this.timestamp = System.currentTimeMillis();
     }
 
     public txnModel(String date, String reason, String amount, String txnId, String status, String walletType, long timestamp) {
         this.date = date;
-        this.reason = reason;
-        this.amount = amount;
-        this.txnId = txnId;
-        this.status = status;
+        this.reason = (reason != null && !reason.trim().isEmpty()) ? reason : "Transaction";
+        this.amount = (amount != null && !amount.trim().isEmpty()) ? amount : "0";
+        this.txnId = (txnId != null && !txnId.trim().isEmpty()) ? txnId : "N/A";
+        this.status = (status != null && !status.trim().isEmpty()) ? status : "success";
         this.walletType = walletType;
-        this.timestamp = timestamp;
+        this.timestamp = timestamp > 0 ? timestamp : System.currentTimeMillis();
     }
 
     public long getTimestamp() {
@@ -52,7 +52,7 @@ public class txnModel {
     }
 
     public void setAmount(String amount) {
-        this.amount = amount;
+        this.amount = (amount != null && !amount.trim().isEmpty()) ? amount : "0";
     }
 
     public String getDate() {
@@ -68,7 +68,7 @@ public class txnModel {
     }
 
     public void setReason(String reason) {
-        this.reason = reason;
+        this.reason = (reason != null && !reason.trim().isEmpty()) ? reason : "Transaction";
     }
 
     public String getId() {
@@ -76,7 +76,7 @@ public class txnModel {
     }
 
     public void setId(String txnId) {
-        this.txnId = txnId;
+        this.txnId = (txnId != null && !txnId.trim().isEmpty()) ? txnId : "N/A";
     }
 
     public String getStatus() {
@@ -84,6 +84,6 @@ public class txnModel {
     }
 
     public void setStatus(String status) {
-        this.status = status;
+        this.status = (status != null && !status.trim().isEmpty()) ? status : "success";
     }
 }

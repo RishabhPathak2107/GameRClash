@@ -1,5 +1,7 @@
 package com.tournaments.chachhaesports.Models;
 
+import com.google.firebase.database.DataSnapshot;
+
 public class Match_model {
 
     private String matchid;
@@ -11,12 +13,42 @@ public class Match_model {
     private String prizepool;
     private String perkill;
     private String totalPrize;
-    private  String cUser;
-    private  String tUser;
+    private String cUser;
+    private String tUser;
     private String image;
     private String category;
     private String roomId;
     private String roomPass;
+
+    public Match_model() {
+        // Required empty constructor for Firebase
+    }
+
+    public static Match_model fromSnapshot(DataSnapshot snap) {
+        Match_model model = new Match_model();
+        if (!snap.exists()) return null;
+        model.matchid = snap.getKey();
+        model.title = parseString(snap.child("title").getValue());
+        model.type = parseString(snap.child("type").getValue());
+        model.map = parseString(snap.child("map").getValue());
+        model.entryfee = parseString(snap.child("entryfee").getValue());
+        model.date = parseString(snap.child("date").getValue());
+        model.prizepool = parseString(snap.child("prizepool").getValue());
+        model.perkill = parseString(snap.child("perkill").getValue());
+        model.totalPrize = parseString(snap.child("totalPrize").getValue());
+        model.cUser = parseString(snap.child("cUser").getValue());
+        model.tUser = parseString(snap.child("tUser").getValue());
+        model.image = parseString(snap.child("image").getValue());
+        model.category = parseString(snap.child("category").getValue());
+        model.roomId = parseString(snap.child("roomId").getValue());
+        model.roomPass = parseString(snap.child("roomPass").getValue());
+        return model;
+    }
+
+    private static String parseString(Object val) {
+        if (val == null) return "";
+        return String.valueOf(val);
+    }
 
     public String getCategory() {
         return category;
@@ -25,17 +57,12 @@ public class Match_model {
         this.category = category;
     }
 
-
     public String getImage() {
         return image;
     }
 
     public void setImage(String image) {
         this.image = image;
-    }
-
-    public Match_model() {
-        // Required empty constructor for Firebase
     }
 
     public String getcUser() {
@@ -54,17 +81,13 @@ public class Match_model {
         this.tUser = tUser;
     }
 
-    // Getter and Setter for matchid
     public String getMatchid() {
         return matchid;
     }
 
-
     public void setMatchid(String matchid) {
         this.matchid = matchid;
     }
-
-    // Other getters and setters...
 
     public String getTitle() {
         return title;
@@ -130,4 +153,19 @@ public class Match_model {
         this.totalPrize = totalPrize;
     }
 
+    public String getRoomId() {
+        return roomId;
+    }
+
+    public void setRoomId(String roomId) {
+        this.roomId = roomId;
+    }
+
+    public String getRoomPass() {
+        return roomPass;
+    }
+
+    public void setRoomPass(String roomPass) {
+        this.roomPass = roomPass;
+    }
 }
