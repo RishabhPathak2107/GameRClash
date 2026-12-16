@@ -214,27 +214,42 @@ public class login extends AppCompatActivity {
     }
 
     private void waitForOneSignalIdAndProceed(String uid, int retryCount) {
-        db.child("users").child(uid).child("Id").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (snapshot.exists() && !TextUtils.isEmpty(snapshot.getValue(String.class))) {
-                    goToMainScreen(uid);
-                } else {
-                    OSDeviceState deviceState = OneSignal.getDeviceState();
-                    String oneSignalId = deviceState != null ? deviceState.getUserId() : null;
+        OSDeviceState deviceState = OneSignal.getDeviceState();
+        String currentDeviceId = deviceState != null ? deviceState.getUserId() : null;
+        if (TextUtils.isEmpty(currentDeviceId)) {
+            currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+        }
 
-                    if (!TextUtils.isEmpty(oneSignalId)) {
-                        db.child("users").child(uid).child("Id").setValue(oneSignalId);
-                        goToMainScreen(uid);
-                    } else if (retryCount < 10) {
-                        new Handler().postDelayed(() -> waitForOneSignalIdAndProceed(uid, retryCount + 1), 1000);
-                    } else {
-                        dialog.dismiss();
-                        auth.signOut();
-                        Toast.makeText(login.this, "Login failed: OneSignal ID not found", Toast.LENGTH_SHORT).show();
+        final String finalDeviceId = currentDeviceId;
+
+        if (!TextUtils.isEmpty(finalDeviceId)) {
+            db.child("users").child(uid).child("Id").addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    String existingId = snapshot.exists() ? snapshot.getValue(String.class) : null;
+
+                    if (!TextUtils.isEmpty(existingId) && !existingId.equals(finalDeviceId)) {
+                        Toast.makeText(login.this, "Logged out from other devices", Toast.LENGTH_LONG).show();
                     }
+
+                    db.child("users").child(uid).child("Id").setValue(finalDeviceId);
+                    goToMainScreen(uid);
                 }
-            }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {
+                    dialog.dismiss();
+                    Toast.makeText(login.this, "Error checking user ID", Toast.LENGTH_SHORT).show();
+                }
+            });
+        } else if (retryCount < 10) {
+            new Handler().postDelayed(() -> waitForOneSignalIdAndProceed(uid, retryCount + 1), 1000);
+        } else {
+            dialog.dismiss();
+            auth.signOut();
+            Toast.makeText(login.this, "Login failed: Device ID not found", Toast.LENGTH_SHORT).show();
+        }
+    }
 
             private void goToMainScreen(String uid) {
                 db.child("users").child(uid).addListenerForSingleValueEvent(new ValueEventListener() {
@@ -268,12 +283,4 @@ public class login extends AppCompatActivity {
                     }
                 });
             }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                dialog.dismiss();
-                Toast.makeText(login.this, "Error checking OneSignal ID", Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
 }

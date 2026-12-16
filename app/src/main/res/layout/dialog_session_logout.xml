@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@drawable/bg_dialog_session_logout"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Warning Icon Frame -->
+    <FrameLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/round_white_circle"
+        android:backgroundTint="#2D1A24"
+        android:padding="12dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Warning Icon"
+            android:src="@drawable/ic_device_logout_warning" />
+    </FrameLayout>
+
+    <!-- Dialog Title -->
+    <TextView
+        android:id="@+id/tvDialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="Logged Out from Other Device"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Dialog Message -->
+    <TextView
+        android:id="@+id/tvDialogMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:text="Your account was logged into on another device. For your security, you have been logged out on this device."
+        android:textColor="#A0AEC0"
+        android:textSize="13sp" />
+
+    <!-- OK / Login Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnDialogOk"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/btn_dialog_red_rounded"
+        android:fontFamily="sans-serif-medium"
+        android:text="OK, LOG IN AGAIN"
+        android:textAllCaps="true"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

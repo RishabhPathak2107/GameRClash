@@ -34,6 +34,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.tournaments.chachhaesports.Adapters.SlotAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.GridLayoutManager;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
@@ -53,7 +57,7 @@ public class details extends AppCompatActivity {
     private TextView title, type, map, entryfee, date, tvRemainingTime, totalReward, perkill, totalPrize, roomTxt,roomId,roomPass;
     private Handler countdownHandler = new Handler(Looper.getMainLooper());
     private Runnable countdownRunnable;
-    private Button joinButton;
+    private Button joinButton, btnChangeName;
     private ImageView matchImage;
     private LinearLayout idlayout, passlayout;
     private double depositedCash = 0.0;
@@ -82,6 +86,7 @@ public class details extends AppCompatActivity {
         perkill = findViewById(R.id.perkill);
         totalPrize = findViewById(R.id.totalPrize);
         joinButton = findViewById(R.id.joinButton);
+        btnChangeName = findViewById(R.id.btnChangeName);
         idlayout = findViewById(R.id.idlayout);
         passlayout = findViewById(R.id.passlayout);
         roomTxt = findViewById(R.id.roomTxt);
@@ -93,6 +98,8 @@ public class details extends AppCompatActivity {
         roomTxt.setVisibility(GONE);
         idlayout.setVisibility(GONE);
         passlayout.setVisibility(GONE);
+        btnChangeName.setVisibility(GONE);
+        btnChangeName.setOnClickListener(v -> showChangeNameDialog());
 
         progressDialog = new Dialog(this);
         progressDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -282,10 +289,12 @@ public class details extends AppCompatActivity {
                             roomTxt.setVisibility(VISIBLE);
                             idlayout.setVisibility(VISIBLE);
                             passlayout.setVisibility(VISIBLE);
+                            btnChangeName.setVisibility(VISIBLE);
                         } else {
                             roomTxt.setVisibility(GONE);
                             idlayout.setVisibility(GONE);
                             passlayout.setVisibility(GONE);
+                            btnChangeName.setVisibility(GONE);
                             loadUserBalance();
                         }
                     }
@@ -414,101 +423,141 @@ public class details extends AppCompatActivity {
             }
         }
 
-        showGameUIDDialog(newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus);
+        showSlotAndUIDDialog(newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus);
     }
 
-    private void showGameUIDDialog(double newDeposit, double newWinnings, double newBonus,
-                                   double usedDeposit, double usedWinnings, double usedBonus) {
+    private void showSlotAndUIDDialog(double newDeposit, double newWinnings, double newBonus,
+                                      double usedDeposit, double usedWinnings, double usedBonus) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_game_uid, null);
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_slot_and_uid, null);
         builder.setView(dialogView);
 
-        EditText inputUID = dialogView.findViewById(R.id.inputUID);
+        EditText etUid1 = dialogView.findViewById(R.id.etUid1);
+        EditText etUid2 = dialogView.findViewById(R.id.etUid2);
+        EditText etUid3 = dialogView.findViewById(R.id.etUid3);
+        EditText etUid4 = dialogView.findViewById(R.id.etUid4);
+        RecyclerView rvSlots = dialogView.findViewById(R.id.rvSlots);
         Button btnCancel = dialogView.findViewById(R.id.btnCancel);
         Button btnDone = dialogView.findViewById(R.id.btnDone);
 
         AlertDialog dialog = builder.create();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
 
-        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        String matchTypeStr = type.getText() != null ? type.getText().toString().trim().toLowerCase() : "";
+        int requiredUids = 1;
+        if (matchTypeStr.contains("duo")) {
+            requiredUids = 2;
+            etUid2.setVisibility(View.VISIBLE);
+        } else if (matchTypeStr.contains("squad")) {
+            requiredUids = 4;
+            etUid2.setVisibility(View.VISIBLE);
+            etUid3.setVisibility(View.VISIBLE);
+            etUid4.setVisibility(View.VISIBLE);
+        }
+        final int finalRequiredUids = requiredUids;
 
-        btnDone.setOnClickListener(v -> {
-            String uidInput = inputUID.getText().toString().trim();
-            if (uidInput.isEmpty()) {
-                inputUID.setError("Please enter your UID");
-                return;
-            }
+        rvSlots.setLayoutManager(new GridLayoutManager(this, 4));
 
-            dialog.dismiss();
-            progressDialog.show();
+        DatabaseReference matchRef = FirebaseDatabase.getInstance()
+                .getReference("All_Matches")
+                .child(matchId);
 
-            DatabaseReference matchRef = FirebaseDatabase.getInstance()
-                    .getReference("All_Matches")
-                    .child(matchId);
+        DatabaseReference joiningsRef = FirebaseDatabase.getInstance()
+                .getReference("joinings")
+                .child(matchId);
 
-            DatabaseReference joiningsRef = FirebaseDatabase.getInstance()
-                    .getReference("joinings")
-                    .child(matchId);
+        matchRef.child("tUser").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String tUserStr = snapshot.getValue(String.class);
+                int tUser = 48;
+                try {
+                    if (tUserStr != null) tUser = Integer.parseInt(tUserStr);
+                } catch (Exception ignored) {}
+                final int finalTUser = tUser;
 
-            matchRef.child("tUser").addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    String tUserStr = snapshot.getValue(String.class);
-                    if (tUserStr == null || tUserStr.isEmpty()) {
-                        progressDialog.dismiss();
-                        Toast.makeText(details.this, "Max players info missing", Toast.LENGTH_SHORT).show();
-                        joinButton.setEnabled(true);
-                        return;
-                    }
-
-                    int tUser = Integer.parseInt(tUserStr);
-
-                    joiningsRef.addListenerForSingleValueEvent(new ValueEventListener() {
-                        @Override
-                        public void onDataChange(@NonNull DataSnapshot joinSnapshot) {
-                            long cUser = 0;
-                            for (DataSnapshot child : joinSnapshot.getChildren()) {
-                                if (child.getKey() != null && !child.getKey().equals("0")) {
-                                    cUser++;
+                joiningsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot joinSnapshot) {
+                        Set<Integer> takenSlots = new HashSet<>();
+                        for (DataSnapshot child : joinSnapshot.getChildren()) {
+                            try {
+                                if (child.getKey() != null) {
+                                    takenSlots.add(Integer.parseInt(child.getKey()));
+                                }
+                            } catch (Exception ignored) {
+                                Object slotObj = child.child("slotNo").getValue();
+                                if (slotObj != null) {
+                                    try {
+                                        takenSlots.add(Integer.parseInt(String.valueOf(slotObj)));
+                                    } catch (Exception ignored2) {}
                                 }
                             }
+                        }
 
-                            if (cUser >= tUser) {
-                                progressDialog.dismiss();
-                                Toast.makeText(details.this, "Match is full! Try another one.", Toast.LENGTH_SHORT).show();
-                                joinButton.setEnabled(true);
-                            } else {
-                                performJoinLogic(newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, uidInput);
+                        SlotAdapter slotAdapter = new SlotAdapter(details.this, finalTUser, takenSlots, slot -> {
+                            // slot selected
+                        });
+                        rvSlots.setAdapter(slotAdapter);
+
+                        btnDone.setOnClickListener(v -> {
+                            int selectedSlot = slotAdapter.getSelectedSlot();
+                            if (selectedSlot <= 0) {
+                                Toast.makeText(details.this, "Please select an available slot number!", Toast.LENGTH_SHORT).show();
+                                return;
                             }
-                        }
 
-                        @Override
-                        public void onCancelled(@NonNull DatabaseError error) {
-                            progressDialog.dismiss();
-                            Toast.makeText(details.this, "Error reading joined users", Toast.LENGTH_SHORT).show();
-                            joinButton.setEnabled(true);
-                        }
-                    });
-                }
+                            String u1 = etUid1.getText().toString().trim();
+                            String u2 = etUid2.getText().toString().trim();
+                            String u3 = etUid3.getText().toString().trim();
+                            String u4 = etUid4.getText().toString().trim();
 
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    progressDialog.dismiss();
-                    Toast.makeText(details.this, "Error reading match info", Toast.LENGTH_SHORT).show();
-                    joinButton.setEnabled(true);
-                }
-            });
+                            if (u1.isEmpty()) {
+                                etUid1.setError("Required");
+                                return;
+                            }
+                            if (finalRequiredUids >= 2 && u2.isEmpty()) {
+                                etUid2.setError("Required");
+                                return;
+                            }
+                            if (finalRequiredUids >= 4 && (u3.isEmpty() || u4.isEmpty())) {
+                                if (u3.isEmpty()) etUid3.setError("Required");
+                                if (u4.isEmpty()) etUid4.setError("Required");
+                                return;
+                            }
+
+                            String combinedUid = u1;
+                            if (finalRequiredUids >= 2) combinedUid += ", " + u2;
+                            if (finalRequiredUids >= 4) combinedUid += ", " + u3 + ", " + u4;
+
+                            dialog.dismiss();
+                            progressDialog.show();
+                            performJoinLogic(newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, combinedUid, selectedSlot);
+                        });
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
         });
 
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
     }
 
     private void performJoinLogic(double newDeposit, double newWinnings, double newBonus,
                                   double usedDeposit, double usedWinnings, double usedBonus,
-                                  String uidInput) {
+                                  String uidInput, int selectedSlot) {
         String userId = mAuth.getUid();
 
         if (userUsername != null && !userUsername.isEmpty()) {
-            executeJoinDatabaseUpdates(userId, userUsername, newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, uidInput);
+            executeJoinDatabaseUpdates(userId, userUsername, newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, uidInput, selectedSlot);
         } else {
             DatabaseReference usernameRef = FirebaseDatabase.getInstance().getReference("users").child(userId).child("username");
             usernameRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -516,7 +565,7 @@ public class details extends AppCompatActivity {
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                     if (snapshot.exists() && snapshot.getValue(String.class) != null) {
                         String username = snapshot.getValue(String.class);
-                        executeJoinDatabaseUpdates(userId, username, newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, uidInput);
+                        executeJoinDatabaseUpdates(userId, username, newDeposit, newWinnings, newBonus, usedDeposit, usedWinnings, usedBonus, uidInput, selectedSlot);
                     } else {
                         progressDialog.dismiss();
                         Toast.makeText(details.this, "Username not found", Toast.LENGTH_SHORT).show();
@@ -535,57 +584,77 @@ public class details extends AppCompatActivity {
     }
 
     private void executeJoinDatabaseUpdates(String userId, String username, double newDeposit, double newWinnings, double newBonus,
-                                             double usedDeposit, double usedWinnings, double usedBonus, String uidInput) {
-        Map<String, Object> updates = new HashMap<>();
-        updates.put("/users/" + userId + "/deposit", roundToTwoDecimals(newDeposit));
-        updates.put("/users/" + userId + "/winnings", roundToTwoDecimals(newWinnings));
-        updates.put("/users/" + userId + "/bonus", roundToTwoDecimals(newBonus));
-        updates.put("/users/" + userId + "/joinedMatchIds/" + matchId, true);
+                                             double usedDeposit, double usedWinnings, double usedBonus, String uidInput, int selectedSlot) {
+        DatabaseReference slotRef = FirebaseDatabase.getInstance()
+                .getReference("joinings")
+                .child(matchId)
+                .child(String.valueOf(selectedSlot));
 
-        FirebaseDatabase.getInstance().getReference().updateChildren(updates)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        DatabaseReference joiningRef = FirebaseDatabase.getInstance()
-                                .getReference("joinings")
-                                .child(matchId)
-                                .child(username);
+        slotRef.runTransaction(new Transaction.Handler() {
+            @NonNull
+            @Override
+            public Transaction.Result doTransaction(@NonNull MutableData currentData) {
+                if (currentData.getValue() != null) {
+                    // Slot is already taken by someone else concurrently!
+                    return Transaction.abort();
+                } else {
+                    Map<String, Object> joinDetails = new HashMap<>();
+                    joinDetails.put("userId", userId);
+                    joinDetails.put("username", username);
+                    joinDetails.put("uid", uidInput);
+                    joinDetails.put("slotNo", selectedSlot);
+                    joinDetails.put("nameChanged", false);
+                    joinDetails.put("deposit", roundToTwoDecimals(usedDeposit));
+                    joinDetails.put("winnings", roundToTwoDecimals(usedWinnings));
+                    joinDetails.put("bonus", roundToTwoDecimals(usedBonus));
+                    currentData.setValue(joinDetails);
+                    return Transaction.success(currentData);
+                }
+            }
 
-                        Map<String, Object> joinDetails = new HashMap<>();
-                        joinDetails.put("uid", uidInput);
-                        joinDetails.put("deposit", roundToTwoDecimals(usedDeposit));
-                        joinDetails.put("winnings", roundToTwoDecimals(usedWinnings));
-                        joinDetails.put("bonus", roundToTwoDecimals(usedBonus));
+            @Override
+            public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot currentData) {
+                if (committed) {
+                    // Slot successfully booked via transaction! Now update user wallet & joinedMatchIds
+                    Map<String, Object> updates = new HashMap<>();
+                    updates.put("/users/" + userId + "/deposit", roundToTwoDecimals(newDeposit));
+                    updates.put("/users/" + userId + "/winnings", roundToTwoDecimals(newWinnings));
+                    updates.put("/users/" + userId + "/bonus", roundToTwoDecimals(newBonus));
+                    updates.put("/users/" + userId + "/joinedMatchIds/" + matchId, true);
 
-                        joiningRef.setValue(joinDetails).addOnCompleteListener(joinTask -> {
-                            progressDialog.dismiss();
+                    FirebaseDatabase.getInstance().getReference().updateChildren(updates)
+                            .addOnCompleteListener(task -> {
+                                progressDialog.dismiss();
 
-                            if (joinTask.isSuccessful()) {
-                                Toast.makeText(details.this, "Joined match successfully", Toast.LENGTH_SHORT).show();
-                                joinButton.setText("Joined");
-                                joinButton.setEnabled(false);
-                                roomTxt.setVisibility(VISIBLE);
-                                idlayout.setVisibility(VISIBLE);
-                                passlayout.setVisibility(VISIBLE);
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(details.this, "Joined match successfully", Toast.LENGTH_SHORT).show();
+                                    joinButton.setText("Joined");
+                                    joinButton.setEnabled(false);
+                                    roomTxt.setVisibility(VISIBLE);
+                                    idlayout.setVisibility(VISIBLE);
+                                    passlayout.setVisibility(VISIBLE);
+                                    if (btnChangeName != null) btnChangeName.setVisibility(VISIBLE);
 
-                                String amount = entryfee.getText().toString().trim();
-                                if (amount.equalsIgnoreCase("Free") || amount.isEmpty()) amount = "0";
-                                String isBonus = (matchCategory != null && matchCategory.equalsIgnoreCase("Bonus Match")) ? "Bonus " : "";
-                                String matchTitle = (title.getText() != null && !title.getText().toString().trim().isEmpty()) ? title.getText().toString().trim() : "Tournament Match";
-                                String reason = "Joined " + isBonus + "Match: " + matchTitle;
-                                addTransactionToFirebase(userId, amount, reason, usedDeposit, usedWinnings, usedBonus);
+                                    String amount = entryfee.getText().toString().trim();
+                                    if (amount.equalsIgnoreCase("Free") || amount.isEmpty()) amount = "0";
+                                    String isBonus = (matchCategory != null && matchCategory.equalsIgnoreCase("Bonus Match")) ? "Bonus " : "";
+                                    String matchTitle = (title.getText() != null && !title.getText().toString().trim().isEmpty()) ? title.getText().toString().trim() : "Tournament Match";
+                                    String reason = "Joined " + isBonus + "Match: " + matchTitle;
+                                    addTransactionToFirebase(userId, amount, reason, usedDeposit, usedWinnings, usedBonus);
 
-                            } else {
-                                Toast.makeText(details.this, "Failed to save join info", Toast.LENGTH_SHORT).show();
-                                joinButton.setEnabled(true);
-                            }
-                        });
+                                } else {
+                                    Toast.makeText(details.this, "Failed to update user profile", Toast.LENGTH_SHORT).show();
+                                    joinButton.setEnabled(true);
+                                }
+                            });
 
-                    } else {
-                        progressDialog.dismiss();
-                        Toast.makeText(details.this, "Failed to join match", Toast.LENGTH_SHORT).show();
-                        joinButton.setEnabled(true);
-                    }
-                });
+                } else {
+                    progressDialog.dismiss();
+                    Toast.makeText(details.this, "Yeh slot abhi-abhi kisi aur ne book kar liya hai! Kripya doosra slot chunein.", Toast.LENGTH_LONG).show();
+                    joinButton.setEnabled(true);
+                }
+            }
+        });
     }
 
     private double roundToTwoDecimals(double value) {
@@ -661,6 +730,95 @@ public class details extends AppCompatActivity {
         if (countdownRunnable != null) {
             countdownHandler.removeCallbacks(countdownRunnable);
         }
+    }
+
+    private void showChangeNameDialog() {
+        String matchDateStr = getIntent().getStringExtra("date");
+        long matchTimeMs = TimeUtils.parseMatchTime(matchDateStr);
+        if (matchTimeMs > 0) {
+            long remainingMs = matchTimeMs - System.currentTimeMillis();
+            long fiveMinutesMs = 5 * 60 * 1000L;
+            if (remainingMs < fiveMinutesMs) {
+                Toast.makeText(this, "You can only change your name up to 5 minutes before match start!", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+
+        String userId = mAuth.getUid();
+        if (userId == null) return;
+
+        DatabaseReference joiningsRef = FirebaseDatabase.getInstance()
+                .getReference("joinings")
+                .child(matchId);
+
+        joiningsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                DataSnapshot userJoiningSnap = null;
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    String uId = child.child("userId").getValue(String.class);
+                    if (uId != null && uId.equals(userId)) {
+                        userJoiningSnap = child;
+                        break;
+                    }
+                }
+
+                if (userJoiningSnap != null && userJoiningSnap.exists()) {
+                    DatabaseReference joiningRef = userJoiningSnap.getRef();
+                    Boolean nameChanged = userJoiningSnap.child("nameChanged").getValue(Boolean.class);
+                    if (Boolean.TRUE.equals(nameChanged)) {
+                        Toast.makeText(details.this, "You can only change your in-game name once!", Toast.LENGTH_LONG).show();
+                        return;
+                    }
+
+                    AlertDialog.Builder builder = new AlertDialog.Builder(details.this);
+                    View dialogView = LayoutInflater.from(details.this).inflate(R.layout.dialog_game_uid, null);
+                    builder.setView(dialogView);
+
+                    EditText inputUID = dialogView.findViewById(R.id.inputUID);
+                    inputUID.setHint("Enter new In-Game Name / UID");
+                    String currentUid = userJoiningSnap.child("uid").getValue(String.class);
+                    if (currentUid != null) inputUID.setText(currentUid);
+
+                    Button btnCancel = dialogView.findViewById(R.id.btnCancel);
+                    Button btnDone = dialogView.findViewById(R.id.btnDone);
+                    AlertDialog dialog = builder.create();
+
+                    btnCancel.setOnClickListener(v -> dialog.dismiss());
+                    btnDone.setOnClickListener(v -> {
+                        String newUid = inputUID.getText().toString().trim();
+                        if (newUid.isEmpty()) {
+                            inputUID.setError("Please enter new name/UID");
+                            return;
+                        }
+
+                        dialog.dismiss();
+                        progressDialog.show();
+
+                        Map<String, Object> update = new HashMap<>();
+                        update.put("uid", newUid);
+                        update.put("nameChanged", true);
+
+                        joiningRef.updateChildren(update).addOnCompleteListener(task -> {
+                            progressDialog.dismiss();
+                            if (task.isSuccessful()) {
+                                Toast.makeText(details.this, "In-game name updated successfully!", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(details.this, "Failed to update name", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    });
+                    dialog.show();
+                } else {
+                    Toast.makeText(details.this, "Joining record not found", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(details.this, "Error checking joining record", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private String generateRandomTxnId(int length) {

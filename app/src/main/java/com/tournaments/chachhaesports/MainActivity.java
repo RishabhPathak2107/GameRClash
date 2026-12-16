@@ -2,12 +2,15 @@ package com.tournaments.chachhaesports;
 
 import android.Manifest;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -28,6 +31,7 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.onesignal.OSDeviceState;
 import com.onesignal.OneSignal;
 import com.tournaments.chachhaesports.Models.UserModel;
 import com.tournaments.chachhaesports.databinding.ActivityMainBinding;
@@ -88,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
 
         totalBalance = findViewById(R.id.totalBalance);
 
-        // 🔥 USER DATA + DISABLED CHECK
+        // 🔥 USER DATA + DISABLED CHECK + DEVICE ID CHANGE CHECK
         FirebaseDatabase.getInstance().getReference()
                 .child("users")
                 .child(auth.getUid())
@@ -100,6 +104,20 @@ public class MainActivity extends AppCompatActivity {
                         Boolean disabled = snapshot.child("disabled").getValue(Boolean.class);
                         if (disabled != null && disabled) {
                             showSuspendedDialog();
+                            return;
+                        }
+
+                        // 📱 Device ID Change / Logout Check
+                        String remoteId = snapshot.child("Id").getValue(String.class);
+
+                        OSDeviceState deviceState = OneSignal.getDeviceState();
+                        String currentDeviceId = deviceState != null ? deviceState.getUserId() : null;
+                        if (TextUtils.isEmpty(currentDeviceId)) {
+                            currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+                        }
+
+                        if (!TextUtils.isEmpty(remoteId) && !TextUtils.isEmpty(currentDeviceId) && !remoteId.equals(currentDeviceId)) {
+                            showLoggedOutFromOtherDeviceDialog();
                             return;
                         }
 
@@ -136,6 +154,34 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    private boolean isSessionDialogShowing = false;
+
+    // 🚨 NON-CANCELABLE MULTIPLE DEVICE LOGOUT POPUP (CUSTOM UI)
+    private void showLoggedOutFromOtherDeviceDialog() {
+        if (isSessionDialogShowing || isFinishing()) return;
+        isSessionDialogShowing = true;
+
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_session_logout);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        View btnOk = dialog.findViewById(R.id.btnDialogOk);
+        if (btnOk != null) {
+            btnOk.setOnClickListener(v -> {
+                FirebaseAuth.getInstance().signOut();
+                Intent intent = new Intent(MainActivity.this, login.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            });
+        }
+
+        dialog.show();
     }
 
     // 🚨 NON-CANCELABLE SUSPENDED POPUP

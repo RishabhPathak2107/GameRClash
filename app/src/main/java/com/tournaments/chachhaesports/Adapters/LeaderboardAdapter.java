@@ -23,10 +23,16 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
     Context context;
     ArrayList<LeaderboardModel> list;
     private String currentUsername = "";
+    private String filterMode = "lifetime";
 
     public LeaderboardAdapter(Context context, ArrayList<LeaderboardModel> list) {
         this.context = context;
         this.list = list;
+    }
+
+    public void setFilterMode(String filterMode) {
+        this.filterMode = filterMode != null ? filterMode : "lifetime";
+        notifyDataSetChanged();
     }
 
     public void setCurrentUsername(String currentUsername) {
@@ -74,7 +80,14 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
             holder.itemContainer.setBackgroundResource(R.drawable.leaderboard_item_bg);
         }
 
-        holder.totalCoins.setText(model.getTotal_coins() + " pts");
+        int score = model.getTotal_coins();
+        if ("daily".equalsIgnoreCase(filterMode)) {
+            score = model.getDaily_coins();
+        } else if ("weekly".equalsIgnoreCase(filterMode)) {
+            score = model.getWeekly_coins();
+        }
+
+        holder.totalCoins.setText(score + " pts");
 
         String profileUrl = model.getProfileImg();
         if (profileUrl != null && !profileUrl.isEmpty()) {

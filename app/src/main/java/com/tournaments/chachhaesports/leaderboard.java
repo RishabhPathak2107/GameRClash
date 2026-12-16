@@ -36,6 +36,9 @@ public class leaderboard extends AppCompatActivity {
     private LinearLayout rank2Layout, rank3Layout;
     private String currentUsername = "";
 
+    private TextView tabDaily, tabWeekly, tabLifetime;
+    private String currentFilter = "lifetime";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,6 +57,15 @@ public class leaderboard extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
+
+        // Filter Tabs
+        tabDaily = findViewById(R.id.tabDaily);
+        tabWeekly = findViewById(R.id.tabWeekly);
+        tabLifetime = findViewById(R.id.tabLifetime);
+
+        tabDaily.setOnClickListener(v -> selectFilterTab("daily"));
+        tabWeekly.setOnClickListener(v -> selectFilterTab("weekly"));
+        tabLifetime.setOnClickListener(v -> selectFilterTab("lifetime"));
 
         leaderboardList = findViewById(R.id.leaderboard_list);
         leaderboardList.setLayoutManager(new LinearLayoutManager(this));
@@ -97,6 +109,43 @@ public class leaderboard extends AppCompatActivity {
         loadLeaderboard();
     }
 
+    private void selectFilterTab(String filter) {
+        if (currentFilter.equalsIgnoreCase(filter)) return;
+        currentFilter = filter;
+
+        tabDaily.setBackground(null);
+        tabDaily.setTextColor(android.graphics.Color.parseColor("#A0AEC0"));
+
+        tabWeekly.setBackground(null);
+        tabWeekly.setTextColor(android.graphics.Color.parseColor("#A0AEC0"));
+
+        tabLifetime.setBackground(null);
+        tabLifetime.setTextColor(android.graphics.Color.parseColor("#A0AEC0"));
+
+        if ("daily".equalsIgnoreCase(filter)) {
+            tabDaily.setBackgroundResource(R.drawable.bg_tab_selected);
+            tabDaily.setTextColor(android.graphics.Color.WHITE);
+        } else if ("weekly".equalsIgnoreCase(filter)) {
+            tabWeekly.setBackgroundResource(R.drawable.bg_tab_selected);
+            tabWeekly.setTextColor(android.graphics.Color.WHITE);
+        } else {
+            tabLifetime.setBackgroundResource(R.drawable.bg_tab_selected);
+            tabLifetime.setTextColor(android.graphics.Color.WHITE);
+        }
+
+        adapter.setFilterMode(currentFilter);
+        loadLeaderboard();
+    }
+
+    private int getScoreForFilter(LeaderboardModel model) {
+        if ("daily".equalsIgnoreCase(currentFilter)) {
+            return model.getDaily_coins();
+        } else if ("weekly".equalsIgnoreCase(currentFilter)) {
+            return model.getWeekly_coins();
+        }
+        return model.getTotal_coins();
+    }
+
     private void loadLeaderboard() {
         DatabaseReference reference = FirebaseDatabase.getInstance().getReference().child("users");
 
@@ -113,14 +162,14 @@ public class leaderboard extends AppCompatActivity {
                     }
                 }
 
-                // Sort descending by total_coins in Java (highest coins first)
-                Collections.sort(tempList, (u1, u2) -> Integer.compare(u2.getTotal_coins(), u1.getTotal_coins()));
+                // Sort descending by score based on current filter in Java (highest points first)
+                Collections.sort(tempList, (u1, u2) -> Integer.compare(getScoreForFilter(u2), getScoreForFilter(u1)));
 
                 // Top 1
                 if (tempList.size() > 0) {
                     LeaderboardModel first = tempList.get(0);
                     firstName.setText(first.getName());
-                    firstScore.setText(first.getTotal_coins() + " pts");
+                    firstScore.setText(getScoreForFilter(first) + " pts");
                     String profileUrl = first.getProfileImg();
                     if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank1Img);
@@ -137,7 +186,7 @@ public class leaderboard extends AppCompatActivity {
                 if (tempList.size() > 1) {
                     LeaderboardModel second = tempList.get(1);
                     secondName.setText(second.getName());
-                    secondScore.setText(second.getTotal_coins() + " pts");
+                    secondScore.setText(getScoreForFilter(second) + " pts");
                     String profileUrl = second.getProfileImg();
                     if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank2Img);
@@ -153,7 +202,7 @@ public class leaderboard extends AppCompatActivity {
                 if (tempList.size() > 2) {
                     LeaderboardModel third = tempList.get(2);
                     thirdName.setText(third.getName());
-                    thirdScore.setText(third.getTotal_coins() + " pts");
+                    thirdScore.setText(getScoreForFilter(third) + " pts");
                     String profileUrl = third.getProfileImg();
                     if (profileUrl != null && !profileUrl.isEmpty() && !isFinishing() && !isDestroyed()) {
                         Glide.with(leaderboard.this).load(profileUrl).placeholder(R.drawable.sample_avatar).error(R.drawable.sample_avatar).into(rank3Img);
