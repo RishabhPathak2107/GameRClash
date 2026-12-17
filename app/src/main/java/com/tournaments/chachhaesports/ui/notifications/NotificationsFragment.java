@@ -49,6 +49,10 @@ public class NotificationsFragment extends Fragment {
             Intent intent = new Intent(getActivity(), profile.class);
             startActivity(intent);
         });
+        binding.btnViewGamerCard.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), com.tournaments.chachhaesports.GamerCardActivity.class);
+            startActivity(intent);
+        });
         binding.leaderboard.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), leaderboard.class);
             startActivity(intent);

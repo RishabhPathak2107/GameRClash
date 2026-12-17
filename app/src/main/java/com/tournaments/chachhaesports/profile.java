@@ -40,8 +40,8 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class profile extends AppCompatActivity {
 
-    EditText fname, lname;
-    TextView mobile, gmail,username;
+    EditText fname, lname, etBio, etPrimaryRole, etInGameId;
+    TextView mobile, gmail, username, tvProfilePlayerTag;
     Button saveBtn;
     Toolbar toolbar;
     ImageView back_btn;
@@ -84,6 +84,10 @@ public class profile extends AppCompatActivity {
         username = findViewById(R.id.username);
         mobile = findViewById(R.id.mobile);
         gmail = findViewById(R.id.gmail);
+        etBio = findViewById(R.id.etBio);
+        etPrimaryRole = findViewById(R.id.etPrimaryRole);
+        etInGameId = findViewById(R.id.etInGameId);
+        tvProfilePlayerTag = findViewById(R.id.tvProfilePlayerTag);
         saveBtn = findViewById(R.id.saveBtn);
         profileImage = findViewById(R.id.profileImage);
 
@@ -116,6 +120,25 @@ public class profile extends AppCompatActivity {
                     username.setText(snapshot.child("username").getValue(String.class));
                     gmail.setText(snapshot.child("email").getValue(String.class));
                     mobile.setText(snapshot.child("phone").getValue(String.class));
+
+                    String playerTag = snapshot.child("playerTag").getValue(String.class);
+                    if (playerTag == null || playerTag.isEmpty()) {
+                        playerTag = "GC-" + (10000 + new java.util.Random().nextInt(90000));
+                        userRef.child("playerTag").setValue(playerTag);
+                    }
+                    tvProfilePlayerTag.setText("Player Tag: " + playerTag);
+
+                    String bio = snapshot.child("bio").getValue(String.class);
+                    if (bio != null) etBio.setText(bio);
+
+                    String primaryRole = snapshot.child("primaryRole").getValue(String.class);
+                    if (primaryRole == null) {
+                        primaryRole = snapshot.child("primaryGame").getValue(String.class);
+                    }
+                    if (primaryRole != null) etPrimaryRole.setText(primaryRole);
+
+                    String inGameId = snapshot.child("inGameId").getValue(String.class);
+                    if (inGameId != null) etInGameId.setText(inGameId);
 
                     String profileUrl = snapshot.child("profileImg").getValue(String.class);
                     if (profileUrl == null || profileUrl.isEmpty()) {
@@ -152,6 +175,9 @@ public class profile extends AppCompatActivity {
         String first = fname.getText().toString().trim();
         String last = lname.getText().toString().trim();
         String user = username.getText().toString().trim();
+        String bio = etBio.getText().toString().trim();
+        String primaryRole = etPrimaryRole.getText().toString().trim();
+        String inGameId = etInGameId.getText().toString().trim();
 
         if (first.isEmpty() || last.isEmpty() || user.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
@@ -162,6 +188,9 @@ public class profile extends AppCompatActivity {
         updatedData.put("fname", first);
         updatedData.put("lname", last);
         updatedData.put("username", user);
+        updatedData.put("bio", bio);
+        updatedData.put("primaryRole", primaryRole);
+        updatedData.put("primaryGame", primaryRole);
 
         userRef.updateChildren(updatedData).addOnSuccessListener(unused -> {
             Toast.makeText(profile.this, "Profile updated successfully", Toast.LENGTH_SHORT).show();

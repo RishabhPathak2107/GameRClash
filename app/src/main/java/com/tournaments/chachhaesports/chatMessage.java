@@ -6,6 +6,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -79,6 +80,54 @@ public class chatMessage extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         currentUserId = mAuth.getCurrentUser().getUid();
 
+        String receiverUserId = getIntent().getStringExtra("receiverUserId");
+        boolean isPrivateChat = (receiverUserId != null && !receiverUserId.isEmpty());
+
+        if (isPrivateChat) {
+            String chatId;
+            if (currentUserId.compareTo(receiverUserId) < 0) {
+                chatId = currentUserId + "_" + receiverUserId;
+            } else {
+                chatId = receiverUserId + "_" + currentUserId;
+            }
+            chatRef = FirebaseDatabase.getInstance().getReference("PrivateChats").child(chatId).child("messages");
+
+            // Mark as seen if receiver opens it
+            if (chatRef.getParent() != null) {
+                chatRef.getParent().addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        String lastSender = snapshot.child("lastSenderUid").getValue(String.class);
+                        if (lastSender != null && !lastSender.equals(currentUserId)) {
+                            chatRef.getParent().child("isSeen").setValue(true);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                });
+            }
+
+            FirebaseDatabase.getInstance().getReference("users").child(receiverUserId).child("username")
+                    .addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            if (snapshot.exists()) {
+                                String rName = snapshot.getValue(String.class);
+                                TextView titleView = findViewById(R.id.toolbar_title);
+                                if (titleView != null && rName != null) {
+                                    titleView.setText("Chat: @" + rName);
+                                }
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {}
+                    });
+        } else {
+            chatRef = FirebaseDatabase.getInstance().getReference("ChatMessages");
+        }
+
         FirebaseDatabase.getInstance().getReference("users").child(currentUserId).child("username")
                 .addValueEventListener(new ValueEventListener() {
                     @Override
@@ -93,8 +142,6 @@ public class chatMessage extends AppCompatActivity {
                     public void onCancelled(@NonNull DatabaseError error) {}
                 });
 
-        chatRef = FirebaseDatabase.getInstance().getReference("ChatMessages");
-
         sendButton.setOnClickListener(v -> {
             String text = messageInput.getText().toString().trim();
 
@@ -108,6 +155,14 @@ public class chatMessage extends AppCompatActivity {
             String messageId = chatRef.push().getKey();
             chatModel message = new chatModel(currentUserName, filteredText);
             chatRef.child(messageId).setValue(message);
+
+            if (isPrivateChat && chatRef.getParent() != null) {
+                chatRef.getParent().child("lastTimestamp").setValue(System.currentTimeMillis());
+                chatRef.getParent().child("lastSenderUid").setValue(currentUserId);
+                chatRef.getParent().child("lastMessage").setValue(filteredText);
+                chatRef.getParent().child("isSeen").setValue(false);
+            }
+
             messageInput.setText("");
         });
 

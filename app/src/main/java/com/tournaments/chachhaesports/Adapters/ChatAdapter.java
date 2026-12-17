@@ -26,7 +26,8 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatViewHolder
     }
 
     public void setCurrentUserName(String name) {
-        this.currentUserName = name;
+        this.currentUserName = name != null ? name : "";
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -38,13 +39,20 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull ChatViewHolder holder, int position) {
+        if (messageList == null || position >= messageList.size()) return;
         chatModel currentMessage = messageList.get(position);
+        if (currentMessage == null) return;
+
         String senderName = currentMessage.getSenderName();
+        if (senderName == null) senderName = "";
         String messageText = currentMessage.getMessage();
+        if (messageText == null) messageText = "";
+
+        String safeCurrentUserName = currentUserName != null ? currentUserName : "";
 
         holder.messageText.setText(messageText);
 
-        boolean isSelf = senderName.equals(currentUserName);
+        boolean isSelf = senderName.equals(safeCurrentUserName);
 
         // Align message bubble and username
         LinearLayout.LayoutParams msgParams = (LinearLayout.LayoutParams) holder.messageText.getLayoutParams();
@@ -65,8 +73,9 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatViewHolder
 
         // Show username only if new sender
         boolean isNewGroup = true;
-        if (position > 0) {
+        if (position > 0 && messageList.get(position - 1) != null) {
             String prevSender = messageList.get(position - 1).getSenderName();
+            if (prevSender == null) prevSender = "";
             if (senderName.equals(prevSender)) {
                 isNewGroup = false;
             }
@@ -76,18 +85,9 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatViewHolder
             holder.senderName.setVisibility(View.VISIBLE);
             holder.senderName.setText(senderName);
             holder.senderName.setTextColor(isSelf ? Color.parseColor("#007BFF") : Color.parseColor("#28A745"));
-
-            // Add top margin
-//            ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) holder.itemView.getLayoutParams();
-//            if (layoutParams != null) {
-//                float scale = holder.itemView.getResources().getDisplayMetrics().density;
-//                layoutParams.topMargin = (int) (24 * scale + 0.5f);
-//                holder.itemView.setLayoutParams(layoutParams);
-//            }
         } else {
             holder.senderName.setVisibility(View.GONE);
 
-            // Small margin for continuous message
             ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) holder.itemView.getLayoutParams();
             if (layoutParams != null) {
                 float scale = holder.itemView.getResources().getDisplayMetrics().density;
@@ -99,7 +99,7 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatViewHolder
 
     @Override
     public int getItemCount() {
-        return messageList.size();
+        return messageList != null ? messageList.size() : 0;
     }
 
     public static class ChatViewHolder extends RecyclerView.ViewHolder {

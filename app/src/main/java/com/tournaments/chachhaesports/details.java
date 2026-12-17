@@ -677,30 +677,6 @@ public class details extends AppCompatActivity {
         model.setWalletType(String.format(Locale.getDefault(), "Deposit: %.1f | Winning: %.1f | Bonus: %.1f", usedDeposit, usedWinnings, usedBonus));
         model.setTimestamp(System.currentTimeMillis());
         ref.child(timestampKey).setValue(model);
-
-        DatabaseReference userMatchesRef = FirebaseDatabase.getInstance()
-                .getReference("users").child(userId).child("matches_played");
-
-        userMatchesRef.runTransaction(new Transaction.Handler() {
-            @NonNull
-            @Override
-            public Transaction.Result doTransaction(@NonNull MutableData currentData) {
-                Long currentValue = currentData.getValue(Long.class);
-                if (currentValue == null) {
-                    currentData.setValue(1L);
-                } else {
-                    currentData.setValue(currentValue + 1);
-                }
-                return Transaction.success(currentData);
-            }
-
-            @Override
-            public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot currentData) {
-                // You can show Toast or log here if needed
-            }
-        });
-
-
     }
 
 

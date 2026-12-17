@@ -59,51 +59,9 @@
         </LinearLayout>
 
     </LinearLayout>
+
     <LinearLayout
-        android:id="@+id/lucky_draw"
-        android:layout_width="match_parent"
-        android:layout_height="180dp"
-        android:gravity="center"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="5dp"
-        android:background="@drawable/luckydraw_bg"
-        android:orientation="horizontal">
-        <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_marginLeft="20dp"
-            android:src="@drawable/lucky"/>
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Lucky Draw"
-                android:gravity="center"
-                android:textSize="22dp"
-                android:textStyle="bold"
-                android:textColor="@color/white"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:layout_marginTop="5dp"
-                android:text="Buy lottery ticket and try your luck!"
-                android:textSize="15dp"
-                android:textColor="@color/white"
-                android:textStyle="bold"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
-    <LinearLayout
-        android:id="@+id/buyProducts"
+        android:id="@+id/cardMissions"
         android:layout_width="match_parent"
         android:layout_height="180dp"
         android:gravity="center"
@@ -113,11 +71,11 @@
         android:layout_marginBottom="5dp"
         android:background="@drawable/buy_products_bg"
         android:orientation="horizontal">
-        <ImageView
+        <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:layout_marginLeft="20dp"
-            android:src="@drawable/buy_products"/>
+            android:src="@drawable/logo"/>
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -127,7 +85,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Buy Products"
+                android:text="Missions &amp; Rewards"
                 android:gravity="center"
                 android:textSize="22dp"
                 android:textStyle="bold"
@@ -137,8 +95,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:layout_marginTop="5dp"
-                android:text="Get amazing products here in low cost!"
-                android:textSize="15dp"
+                android:text="Complete challenges &amp; win deposit cash!"
+                android:textSize="14dp"
                 android:textColor="@color/white"
                 android:textStyle="bold"/>
 

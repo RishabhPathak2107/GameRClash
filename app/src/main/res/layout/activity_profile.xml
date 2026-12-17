@@ -85,6 +85,7 @@
                 android:layout_marginTop="10dp"
                 android:background="@drawable/box_bg2"
                 android:hint="First Name"
+                android:textColorHint="#858585"
                 android:textColor="@color/black"
                 android:textSize="16dp"
                 android:padding="10dp"/>
@@ -97,6 +98,7 @@
                 android:layout_marginRight="12dp"
                 android:layout_marginTop="10dp"
                 android:textSize="16dp"
+                android:textColorHint="#858585"
                 android:background="@drawable/box_bg2"
                 android:hint="Last Name"
                 android:padding="10dp"/>
@@ -109,6 +111,7 @@
                 android:layout_marginRight="12dp"
                 android:layout_marginTop="10dp"
                 android:textSize="16dp"
+                android:textColorHint="#858585"
                 android:background="@drawable/box_bg2"
                 android:hint="Username"
                 android:padding="10dp"/>
@@ -137,6 +140,7 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginRight="12dp"
                     android:hint="0123456789"
+                    android:textColorHint="#858585"
                     android:textColor="@color/black"
                     android:textSize="16dp"/>
 
@@ -146,7 +150,8 @@
                 android:id="@+id/gmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="rishabh.pathak@gmail.com"
+                android:hint="youremail@xyz.com"
+                android:textColorHint="#858585"
                 android:background="@drawable/box_bg2"
                 android:padding="10dp"
                 android:layout_marginTop="10dp"
@@ -154,6 +159,65 @@
                 android:layout_marginRight="12dp"
                 android:textColor="@color/black"
                 android:textSize="16dp"/>
+
+            <!-- Player Tag (Read-Only) -->
+            <TextView
+                android:id="@+id/tvProfilePlayerTag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/box_bg2"
+                android:hint="Player Tag: GC-00000"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
+
+            <!-- Bio -->
+            <EditText
+                android:id="@+id/etBio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/box_bg2"
+                android:hint="Bio / Status"
+                android:textColorHint="#858585"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
+
+            <!-- Primary Role -->
+            <EditText
+                android:id="@+id/etPrimaryRole"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/box_bg2"
+                android:hint="Primary Role (e.g. Rusher, Sniper)"
+                android:textColorHint="#858585"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
+
+            <!-- In-Game ID -->
+            <EditText
+                android:id="@+id/etInGameId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/box_bg2"
+                android:hint="In-Game ID (UID)"
+                android:textColorHint="#858585"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
 
 
             <androidx.appcompat.widget.AppCompatButton

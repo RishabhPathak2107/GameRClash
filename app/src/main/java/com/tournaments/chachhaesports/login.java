@@ -226,12 +226,6 @@ public class login extends AppCompatActivity {
             db.child("users").child(uid).child("Id").addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    String existingId = snapshot.exists() ? snapshot.getValue(String.class) : null;
-
-                    if (!TextUtils.isEmpty(existingId) && !existingId.equals(finalDeviceId)) {
-                        Toast.makeText(login.this, "Logged out from other devices", Toast.LENGTH_LONG).show();
-                    }
-
                     db.child("users").child(uid).child("Id").setValue(finalDeviceId);
                     goToMainScreen(uid);
                 }

@@ -12,6 +12,9 @@ public class UserModel {
     private double deposit;
     private double winnings;
     private long matches_played;
+    private long matches_won;
+    private long top3_finishes;
+    private long mvp_count;
     private long kills;
     private long total_coins;
 
@@ -56,6 +59,30 @@ public class UserModel {
 
     public void setTotal_coins(long total_coins) {
         this.total_coins = total_coins;
+    }
+
+    public long getMatches_won() {
+        return matches_won;
+    }
+
+    public void setMatches_won(long matches_won) {
+        this.matches_won = matches_won;
+    }
+
+    public long getTop3_finishes() {
+        return top3_finishes;
+    }
+
+    public void setTop3_finishes(long top3_finishes) {
+        this.top3_finishes = top3_finishes;
+    }
+
+    public long getMvp_count() {
+        return mvp_count;
+    }
+
+    public void setMvp_count(long mvp_count) {
+        this.mvp_count = mvp_count;
     }
 
     // Getters

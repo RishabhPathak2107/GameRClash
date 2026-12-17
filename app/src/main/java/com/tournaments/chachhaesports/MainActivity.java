@@ -63,11 +63,10 @@ public class MainActivity extends AppCompatActivity {
 
         img = findViewById(R.id.notification_img);
         img.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, notification.class);
+            Intent intent = new Intent(MainActivity.this, UserSearchActivity.class);
             startActivity(intent);
         });
 
-        BottomNavigationView navView = findViewById(R.id.nav_view);
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.navigation_home,
                 R.id.navigation_dashboard,

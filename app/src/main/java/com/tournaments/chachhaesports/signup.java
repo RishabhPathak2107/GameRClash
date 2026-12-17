@@ -200,6 +200,9 @@ public class signup extends AppCompatActivity {
                 FirebaseUser user = auth.getCurrentUser();
                 if (user != null) {
                     String uid = user.getUid();
+                    String playerTag = "GC-" + (10000 + new java.util.Random().nextInt(90000));
+                    long registeredAt = System.currentTimeMillis();
+
                     HashMap<String, Object> userMap = new HashMap<>();
                     userMap.put("fname", fname);
                     userMap.put("lname", lname);
@@ -215,6 +218,11 @@ public class signup extends AppCompatActivity {
                     userMap.put("referby", referBy);
                     userMap.put("referrerUid", referrerUid != null ? referrerUid : "");
                     userMap.put("referralBonusPaid", false);
+                    userMap.put("playerTag", playerTag);
+                    userMap.put("registeredAt", registeredAt);
+                    userMap.put("bio", "Esports Tournament Player");
+                    userMap.put("primaryRole", "Rusher");
+                    userMap.put("inGameId", "");
 
                     db.child("users").child(uid).setValue(userMap).addOnCompleteListener(task1 -> {
                         if (task1.isSuccessful()) {
