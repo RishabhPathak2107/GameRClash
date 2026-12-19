@@ -8,10 +8,14 @@ import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
 import android.text.SpannableString;
@@ -368,6 +372,82 @@ public class details extends AppCompatActivity {
     }
 
     private void joinMatch() {
+        if (matchRef == null) {
+            proceedWithJoinMatchLogic();
+            return;
+        }
+
+        matchRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String matchJoinCode = snapshot.child("joinCode").getValue(String.class);
+                String matchCodeLink = snapshot.child("codeLink").getValue(String.class);
+
+                if (matchJoinCode != null && !matchJoinCode.trim().isEmpty()) {
+                    showFreeMatchCodeDialog(matchJoinCode.trim(), matchCodeLink, () -> proceedWithJoinMatchLogic());
+                } else {
+                    proceedWithJoinMatchLogic();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                proceedWithJoinMatchLogic();
+            }
+        });
+    }
+
+    private void showFreeMatchCodeDialog(String validCode, String rawCodeLink, Runnable onVerified) {
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_free_match_code);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        Button btnGetCodeLink = dialog.findViewById(R.id.btnGetCodeLink);
+        EditText etInputJoinCode = dialog.findViewById(R.id.etInputJoinCode);
+        Button btnCancel = dialog.findViewById(R.id.btnCancelCodeDialog);
+        Button btnVerify = dialog.findViewById(R.id.btnVerifyJoinCode);
+
+        if (rawCodeLink != null && !rawCodeLink.trim().isEmpty()) {
+            btnGetCodeLink.setVisibility(VISIBLE);
+            btnGetCodeLink.setOnClickListener(v -> {
+                String link = rawCodeLink.trim();
+                if (!link.startsWith("http://") && !link.startsWith("https://")) {
+                    link = "https://" + link;
+                }
+                try {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
+                    startActivity(browserIntent);
+                } catch (Exception e) {
+                    Toast.makeText(details.this, "Cannot open link: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
+        } else {
+            btnGetCodeLink.setVisibility(GONE);
+        }
+
+        btnCancel.setOnClickListener(v -> {
+            dialog.dismiss();
+            joinButton.setEnabled(true);
+        });
+
+        btnVerify.setOnClickListener(v -> {
+            String inputCode = etInputJoinCode.getText().toString().trim();
+            if (inputCode.equalsIgnoreCase(validCode.trim())) {
+                Toast.makeText(details.this, "Join Code Verified! 🎉", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+                onVerified.run();
+            } else {
+                Toast.makeText(details.this, "Invalid Join Code! Please get code from link.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void proceedWithJoinMatchLogic() {
         String feeStr = entryfee.getText().toString().trim();
         double requiredFee;
 

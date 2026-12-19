@@ -19,6 +19,8 @@ public class Match_model {
     private String category;
     private String roomId;
     private String roomPass;
+    private String joinCode;
+    private String codeLink;
 
     public Match_model() {
         // Required empty constructor for Firebase
@@ -42,12 +44,28 @@ public class Match_model {
         model.category = parseString(snap.child("category").getValue());
         model.roomId = parseString(snap.child("roomId").getValue());
         model.roomPass = parseString(snap.child("roomPass").getValue());
+        model.joinCode = parseString(snap.child("joinCode").getValue());
+        model.codeLink = parseString(snap.child("codeLink").getValue());
         return model;
     }
 
     private static String parseString(Object val) {
         if (val == null) return "";
         return String.valueOf(val);
+    }
+
+    public String getJoinCode() {
+        return joinCode != null ? joinCode : "";
+    }
+    public void setJoinCode(String joinCode) {
+        this.joinCode = joinCode;
+    }
+
+    public String getCodeLink() {
+        return codeLink != null ? codeLink : "";
+    }
+    public void setCodeLink(String codeLink) {
+        this.codeLink = codeLink;
     }
 
     public String getCategory() {

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#090E17"
     android:orientation="vertical">
 
-    <!-- Toolbar with Search Bar & Filter Toggle Icon -->
+    <!-- Toolbar with Dynamic Animated Search Header -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -15,9 +16,10 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:paddingStart="8dp"
-            android:paddingEnd="16dp">
+            android:paddingStart="4dp"
+            android:paddingEnd="12dp">
 
+            <!-- Back Button -->
             <ImageView
                 android:id="@+id/back_button"
                 android:layout_width="20dp"
@@ -26,36 +28,125 @@
                 android:contentDescription="Back"
                 android:src="@drawable/arrow_white" />
 
+            <!-- Default Header Title: Find Your Mates -->
+            <TextView
+                android:id="@+id/tvFindMatesTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-bold"
+                android:text="Find Your Mates"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp" />
+
+            <!-- Small Search Button (Default Right Icon) -->
+            <ImageView
+                android:id="@+id/ivSearchTrigger"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:contentDescription="Search"
+                android:padding="2dp"
+                android:src="@drawable/ic_search"
+                app:tint="#FFFFFF" />
+
+            <!-- Filter Toggle Icon (Hidden until search is active) -->
             <ImageView
                 android:id="@+id/ivFilterToggle"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:contentDescription="Filter"
                 android:padding="2dp"
-                android:src="@drawable/ic_filter" />
+                android:src="@drawable/ic_filter"
+                android:visibility="gone" />
 
-            <EditText
-                android:id="@+id/etSearchUser"
+            <!-- Animated Search Bar Container (Hidden by Default) -->
+            <LinearLayout
+                android:id="@+id/layoutSearchBar"
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="14dp"
-                android:layout_marginEnd="12dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
                 android:layout_toStartOf="@id/ivFilterToggle"
                 android:layout_toEndOf="@id/back_button"
                 android:background="@drawable/rounded_white_bg"
-                android:hint="Search by Username..."
-                android:textColorHint="#BDBDBD"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="Search Icon"
+                    android:src="@drawable/ic_search"
+                    app:tint="#666666" />
+
+                <EditText
+                    android:id="@+id/etSearchUser"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@null"
+                    android:hint="Search by Username..."
+                    android:textColorHint="#999999"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:textColor="#000000"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
 
         </RelativeLayout>
     </androidx.appcompat.widget.Toolbar>
+
+    <!-- Promotional Banner for Paid Listing (Hidden if already listed) -->
+    <LinearLayout
+        android:id="@+id/layoutPromoBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="@drawable/buy_products_bg"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:elevation="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🚀 Find a Mate for Your Perfect Team!"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="List your profile in Find Your Mates &amp; unlock Unlimited Private Chat for just ₹10!"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnListProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/button_yellow_rounded"
+            android:fontFamily="sans-serif-medium"
+            android:paddingHorizontal="18dp"
+            android:text="List Profile Now (₹10)"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Collapsible Filter Panel Layout (Hidden by Default) -->
     <LinearLayout
@@ -202,12 +293,28 @@
 
     </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewSearchUsers"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:padding="12dp"
-        android:scrollbars="none" />
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewSearchUsers"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="12dp"
+            android:scrollbars="none" />
+
+        <!-- Dark Overlay when Search is Active -->
+        <View
+            android:id="@+id/viewBlurOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#CC000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
 </LinearLayout>

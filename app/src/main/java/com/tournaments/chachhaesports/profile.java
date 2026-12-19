@@ -191,6 +191,7 @@ public class profile extends AppCompatActivity {
         updatedData.put("bio", bio);
         updatedData.put("primaryRole", primaryRole);
         updatedData.put("primaryGame", primaryRole);
+        updatedData.put("inGameId", inGameId);
 
         userRef.updateChildren(updatedData).addOnSuccessListener(unused -> {
             Toast.makeText(profile.this, "Profile updated successfully", Toast.LENGTH_SHORT).show();

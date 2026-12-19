@@ -17,6 +17,7 @@ public class UserModel {
     private long mvp_count;
     private long kills;
     private long total_coins;
+    private boolean isListed;
 
     // Firebase ke liye empty constructor zaruri hota hai
     public UserModel() {
@@ -59,6 +60,14 @@ public class UserModel {
 
     public void setTotal_coins(long total_coins) {
         this.total_coins = total_coins;
+    }
+
+    public boolean isListed() {
+        return isListed;
+    }
+
+    public void setListed(boolean listed) {
+        isListed = listed;
     }
 
     public long getMatches_won() {

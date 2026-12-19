@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0E17"
+    android:background="#07090E"
     android:orientation="vertical">
 
     <!-- Toolbar -->
@@ -11,30 +11,31 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#0F172A">
+        android:background="#07090E">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:paddingStart="16dp"
+            android:layout_height="50dp"
+            android:paddingStart="12dp"
             android:paddingEnd="16dp">
 
             <ImageView
                 android:id="@+id/back_button"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:layout_centerVertical="true"
                 android:contentDescription="Back"
+                android:padding="6dp"
                 android:src="@drawable/arrow_white" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:fontFamily="sans-serif-black"
-                android:letterSpacing="0.1"
-                android:text="GAMER IDENTITY CARD"
-                android:textColor="#FFFFFF"
+                android:fontFamily="sans-serif-medium"
+                android:text="ESPORTS ID PASS"
+                android:textColor="#00E5FF"
+                android:letterSpacing="0.08"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -53,17 +54,20 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true"
-        android:padding="16dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
         android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
 
-            <!-- Gamer ID Card Container -->
+            <!-- ID card Container -->
             <LinearLayout
                 android:id="@+id/cardContainerLayout"
                 android:layout_width="match_parent"
@@ -71,25 +75,39 @@
                 android:background="@drawable/bg_gamer_card"
                 android:elevation="12dp"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
-                <!-- Top Badge Row -->
+                <!-- Pass header -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-black"
-                        android:letterSpacing="0.05"
-                        android:text="OFFICIAL ESPORTS ID"
-                        android:textColor="#FFC107"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:background="@drawable/round_white_circle"
+                            android:backgroundTint="#00E5FF"
+                            android:layout_marginEnd="6dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="CHACHHA ESPORTS"
+                            android:textColor="#FFD700"
+                            android:letterSpacing="0.05"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvPlayerTag"
@@ -100,88 +118,79 @@
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
                         android:text="GC-00000"
-                        android:textColor="#00E5FF"
-                        android:textSize="13sp"
+                        android:textColor="#00FFFF"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
 
-                <!-- Avatar & Names -->
-                <LinearLayout
+                <!-- Compact Avatar -->
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/cardProfileImg"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:src="@drawable/user"
+                    app:civ_border_color="#00FFFF"
+                    app:civ_border_width="2.5dp" />
+
+                <TextView
+                    android:id="@+id/cardName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:text="Player Name"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp" />
 
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        android:id="@+id/cardProfileImg"
-                        android:layout_width="84dp"
-                        android:layout_height="84dp"
-                        android:src="@drawable/user"
-                        app:civ_border_color="#00E5FF"
-                        app:civ_border_width="2dp" />
+                <TextView
+                    android:id="@+id/cardUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:gravity="center"
+                    android:text="\@username"
+                    android:textColor="#38BDF8"
+                    android:textSize="13sp" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvMemberSince"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:text="Member Since: --"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp" />
 
-                        <TextView
-                            android:id="@+id/cardName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="Player Name"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/cardUsername"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="\@username"
-                            android:textColor="#A0AEC0"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvMemberSince"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Member Since: --"
-                            android:textColor="#718096"
-                            android:textSize="11sp" />
-
-                    </LinearLayout>
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/cardBio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:text="No bio provided yet."
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp" />
 
                 <!-- Divider -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="16dp"
-                    android:background="#2D3748" />
+                    android:layout_marginVertical="12dp"
+                    android:background="#1E293B" />
 
-                <!-- Bio Section -->
-                <TextView
-                    android:id="@+id/cardBio"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="No bio provided yet."
-                    android:textColor="#CBD5E1"
-                    android:textSize="13sp" />
-
-                <!-- Game Info Grid -->
+                <!-- Role + in-game ID (Compact) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:orientation="horizontal">
 
                     <LinearLayout
@@ -190,14 +199,14 @@
                         android:layout_weight="1"
                         android:background="@drawable/rounded_bg_dark_blue"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:padding="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="PRIMARY ROLE"
-                            android:textColor="#64748B"
-                            android:textSize="10sp"
+                            android:textColor="#94A3B8"
+                            android:textSize="9sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -207,12 +216,12 @@
                             android:layout_marginTop="2dp"
                             android:text="Rusher"
                             android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
                     <Space
-                        android:layout_width="12dp"
+                        android:layout_width="8dp"
                         android:layout_height="wrap_content" />
 
                     <LinearLayout
@@ -221,14 +230,14 @@
                         android:layout_weight="1"
                         android:background="@drawable/rounded_bg_dark_blue"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:padding="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="IN-GAME ID"
-                            android:textColor="#64748B"
-                            android:textSize="10sp"
+                            android:text="IN-GAME NAME"
+                            android:textColor="#94A3B8"
+                            android:textSize="9sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -238,18 +247,38 @@
                             android:layout_marginTop="2dp"
                             android:text="Not Set"
                             android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
                 </LinearLayout>
 
-                <!-- Game Mode Selector Tabs -->
+                <!-- Stats header + Tabs combined compactly -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="BATTLE STATS"
+                        android:textColor="#FFD700"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Game mode tabs (Compact) -->
                 <LinearLayout
                     android:id="@+id/tabGameModeContainer"
                     android:layout_width="match_parent"
-                    android:layout_height="38dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/rounded_bg_dark_gray"
                     android:orientation="horizontal"
                     android:padding="3dp">
@@ -273,7 +302,7 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="Clash Squad"
-                        android:textColor="#A0AEC0"
+                        android:textColor="#94A3B8"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -284,31 +313,19 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="Lone Wolf"
-                        android:textColor="#A0AEC0"
+                        android:textColor="#94A3B8"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
 
-                <!-- Statistics Section -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:fontFamily="sans-serif-black"
-                    android:text="BATTLE STATISTICS"
-                    android:textColor="#FFC107"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <!-- Row 1: Main Stats -->
+                <!-- Row 1: Played / Won / Top 3 / MVPs -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:orientation="horizontal">
 
-                    <!-- Matches Played -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -316,29 +333,29 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardMatchesPlayed"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="#00E5FF"
+                            android:textColor="#00FFFF"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="Played"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="wrap_content" />
 
-                    <!-- Matches Won -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -346,7 +363,7 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardMatchesWon"
@@ -360,15 +377,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Won (1st)"
+                            android:text="Won"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="wrap_content" />
 
-                    <!-- Top 3 Finishes -->
                     <LinearLayout
                         android:id="@+id/layoutTop3Container"
                         android:layout_width="0dp"
@@ -377,29 +394,29 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardTop3"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="#FFC107"
+                            android:textColor="#FFD700"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="Top 3"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="wrap_content" />
 
-                    <!-- MVP Awards -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -407,7 +424,7 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardMvp"
@@ -421,7 +438,6 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="MVPs"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
@@ -429,14 +445,13 @@
 
                 </LinearLayout>
 
-                <!-- Row 2: Performance Stats -->
+                <!-- Row 2: Kills / K per match / Win rate -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:orientation="horizontal">
 
-                    <!-- Total Kills -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -444,7 +459,7 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardTotalKills"
@@ -458,15 +473,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="Kills"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="wrap_content" />
 
-                    <!-- Avg Kills -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -474,7 +489,7 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardAvgKills"
@@ -488,15 +503,15 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="K/Match"
+                            android:text="K / Match"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="wrap_content" />
 
-                    <!-- Win Rate -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -504,7 +519,7 @@
                         android:background="@drawable/rounded_bg_dark_gray"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="10dp">
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:id="@+id/cardWinRate"
@@ -518,75 +533,77 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="Win Rate"
-                            android:textColor="#94A3B8"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <Space android:layout_width="6dp" android:layout_height="wrap_content" />
-
-                    <!-- Total Prize Earned -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/rounded_bg_dark_gray"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="10dp">
-
-                        <TextView
-                            android:id="@+id/cardPrizeEarned"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:drawableLeft="@drawable/rupee16"
-                            android:drawablePadding="1sp"
-                            android:text="0"
-                            android:textColor="#22C55E"
-                            android:textSize="16sp"
-                            android:textAlignment="center"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Earnings"
                             android:textColor="#94A3B8"
                             android:textSize="10sp" />
                     </LinearLayout>
 
                 </LinearLayout>
 
+                <!-- Earnings: compact highlighted stat -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/rounded_bg_dark_gray"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="TOTAL EARNINGS"
+                        android:textColor="#CBD5E1"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/cardPrizeEarned"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/rupee16"
+                        android:drawablePadding="4dp"
+                        android:gravity="center_vertical"
+                        android:text="0"
+                        android:textColor="#22C55E"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
             </LinearLayout>
 
-            <!-- Share ID Card Button -->
+            <!-- Share button -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnShareCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="24dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/join_btn"
                 android:fontFamily="sans-serif-medium"
-                android:text="SHARE GAMER ID CARD"
+                android:text="Share ID Card"
+                android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Chat With Player Button (Visible when viewing other users) -->
+            <!-- Chat button (shown when viewing another player) -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnChatCard"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/btn_dialog_red_rounded"
                 android:fontFamily="sans-serif-medium"
-                android:visibility="gone"
-                android:text="💬 CHAT WITH PLAYER"
+                android:text="💬 Chat with player"
+                android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone" />
 
         </LinearLayout>
     </ScrollView>

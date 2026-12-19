@@ -22,10 +22,14 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.*;
 import com.tournaments.chachhaesports.Adapters.UserSearchAdapter;
 import com.tournaments.chachhaesports.Models.UserModel;
+import com.tournaments.chachhaesports.Models.txnModel;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class UserSearchActivity extends AppCompatActivity {
@@ -33,8 +37,10 @@ public class UserSearchActivity extends AppCompatActivity {
     private EditText etSearchUser;
     private RecyclerView recyclerView;
     private UserSearchAdapter adapter;
-    private ImageView ivFilterToggle;
-    private LinearLayout filterPanelLayout;
+    private ImageView ivFilterToggle, ivSearchTrigger;
+    private LinearLayout filterPanelLayout, layoutSearchBar;
+    private TextView tvFindMatesTitle;
+    private View viewBlurOverlay;
 
     // Game Mode Chips
     private TextView chipGameBr, chipGameCs, chipGameLw;
@@ -86,9 +92,23 @@ public class UserSearchActivity extends AppCompatActivity {
         ImageView backBtn = findViewById(R.id.back_button);
         backBtn.setOnClickListener(v -> finish());
 
+        tvFindMatesTitle = findViewById(R.id.tvFindMatesTitle);
+        ivSearchTrigger = findViewById(R.id.ivSearchTrigger);
+        layoutSearchBar = findViewById(R.id.layoutSearchBar);
+        viewBlurOverlay = findViewById(R.id.viewBlurOverlay);
         etSearchUser = findViewById(R.id.etSearchUser);
         ivFilterToggle = findViewById(R.id.ivFilterToggle);
         filterPanelLayout = findViewById(R.id.filterPanelLayout);
+
+        ivSearchTrigger.setOnClickListener(v -> activateSearch());
+
+        viewBlurOverlay.setOnClickListener(v -> {
+            if (etSearchUser.getText().toString().trim().isEmpty()) {
+                deactivateSearch();
+            } else {
+                viewBlurOverlay.setVisibility(View.GONE);
+            }
+        });
 
         ivFilterToggle.setOnClickListener(v -> {
             if (filterPanelLayout.getVisibility() == View.VISIBLE) {
@@ -100,6 +120,58 @@ public class UserSearchActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerViewSearchUsers);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        LinearLayout layoutPromoBanner = findViewById(R.id.layoutPromoBanner);
+        View btnListProfile = findViewById(R.id.btnListProfile);
+
+        String currentAuthUid = FirebaseAuth.getInstance().getCurrentUser() != null
+                ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
+
+        if (!currentAuthUid.isEmpty()) {
+            FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                    .addValueEventListener(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            Boolean isListed = snapshot.child("isListed").getValue(Boolean.class);
+                            if (isListed != null && isListed) {
+                                layoutPromoBanner.setVisibility(View.GONE);
+                            } else {
+                                layoutPromoBanner.setVisibility(View.VISIBLE);
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {}
+                    });
+        }
+
+        btnListProfile.setOnClickListener(v -> {
+            if (currentAuthUid.isEmpty()) return;
+
+            android.app.Dialog confirmDialog = new android.app.Dialog(UserSearchActivity.this);
+            confirmDialog.setContentView(R.layout.dialog_locked_feature);
+            confirmDialog.setCancelable(false);
+            if (confirmDialog.getWindow() != null) {
+                confirmDialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+            }
+
+            TextView title = confirmDialog.findViewById(R.id.dialogTitle);
+            TextView message = confirmDialog.findViewById(R.id.dialogMessage);
+            android.widget.Button btnCancel = confirmDialog.findViewById(R.id.btnDialogCancel);
+            android.widget.Button btnAction = confirmDialog.findViewById(R.id.btnDialogAction);
+
+            title.setText("⚡ Confirm Purchase");
+            message.setText("Are you sure you want to spend ₹10 from your wallet to list your profile in Find Your Mates and unlock unlimited private chat?");
+            btnAction.setText("Confirm & Pay (₹10)");
+
+            btnCancel.setOnClickListener(v2 -> confirmDialog.dismiss());
+            btnAction.setOnClickListener(v2 -> {
+                confirmDialog.dismiss();
+                processListingPayment(currentAuthUid, layoutPromoBanner);
+            });
+
+            confirmDialog.show();
+        });
 
         // Bind Game Mode Chips
         chipGameBr = findViewById(R.id.chipGameBr);
@@ -139,12 +211,51 @@ public class UserSearchActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (s.length() > 0 && viewBlurOverlay != null) {
+                    viewBlurOverlay.setVisibility(View.GONE);
+                }
                 filterAndSortUsers(s.toString().trim());
             }
 
             @Override
             public void afterTextChanged(Editable s) {}
         });
+    }
+
+    private void activateSearch() {
+        if (tvFindMatesTitle != null) tvFindMatesTitle.setVisibility(View.GONE);
+        if (ivSearchTrigger != null) ivSearchTrigger.setVisibility(View.GONE);
+        if (layoutSearchBar != null) {
+            layoutSearchBar.setVisibility(View.VISIBLE);
+            layoutSearchBar.setAlpha(0f);
+            layoutSearchBar.animate().alpha(1f).setDuration(200).start();
+        }
+        if (ivFilterToggle != null) ivFilterToggle.setVisibility(View.VISIBLE);
+        if (viewBlurOverlay != null) viewBlurOverlay.setVisibility(View.VISIBLE);
+        if (etSearchUser != null) {
+            etSearchUser.requestFocus();
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(etSearchUser, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+            }
+        }
+    }
+
+    private void deactivateSearch() {
+        if (etSearchUser != null) etSearchUser.setText("");
+        if (layoutSearchBar != null) layoutSearchBar.setVisibility(View.GONE);
+        if (ivFilterToggle != null) ivFilterToggle.setVisibility(View.GONE);
+        if (filterPanelLayout != null) filterPanelLayout.setVisibility(View.GONE);
+        if (viewBlurOverlay != null) viewBlurOverlay.setVisibility(View.GONE);
+        if (tvFindMatesTitle != null) tvFindMatesTitle.setVisibility(View.VISIBLE);
+        if (ivSearchTrigger != null) ivSearchTrigger.setVisibility(View.VISIBLE);
+
+        if (etSearchUser != null) {
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(etSearchUser.getWindowToken(), 0);
+            }
+        }
     }
 
     private void setStatChipsEnabled(boolean enabled) {
@@ -450,5 +561,119 @@ public class UserSearchActivity extends AppCompatActivity {
         if (usersRef != null && usersListener != null) {
             usersRef.removeEventListener(usersListener);
         }
+    }
+
+    private void processListingPayment(String currentAuthUid, LinearLayout layoutPromoBanner) {
+        FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        double deposit = parseBalance(snapshot, "deposit");
+                        double winnings = parseBalance(snapshot, "winnings");
+                        double bonus = parseBalance(snapshot, "bonus");
+                        double totalBalance = deposit + winnings + bonus;
+
+                        if (totalBalance >= 10.0) {
+                            double usedDepositForTxn = deposit >= 10.0 ? 10.0 : deposit;
+                            double usedWinningForTxn = deposit < 10.0 ? (10.0 - deposit) : 0.0;
+                            double newDeposit = deposit >= 10.0 ? deposit - 10.0 : 0.0;
+                            double newWinnings = deposit < 10.0 ? winnings - usedWinningForTxn : winnings;
+
+                            Map<String, Object> updates = new HashMap<>();
+                            updates.put("deposit", Math.max(0, newDeposit));
+                            updates.put("winnings", Math.max(0, newWinnings));
+                            updates.put("isListed", true);
+
+                            FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                                    .updateChildren(updates)
+                                    .addOnSuccessListener(unused -> {
+                                        DatabaseReference txnRef = FirebaseDatabase.getInstance().getReference("transactions").child(currentAuthUid);
+                                        String timestampKey = String.valueOf(System.currentTimeMillis());
+                                        String date = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(new Date());
+                                        String txnId = "FL-" + (100000 + new java.util.Random().nextInt(900000));
+                                        
+                                        txnModel txn = new txnModel(date, "Find Your Mates Profile Listing (Fee)", "10", txnId, "success");
+                                        txn.setDepositUsed(String.valueOf(usedDepositForTxn));
+                                        txn.setWinningUsed(String.valueOf(usedWinningForTxn));
+                                        txn.setBonusUsed("0.0");
+                                        txnRef.child(timestampKey).setValue(txn);
+
+                                        triggerVibrationAndCongrats(UserSearchActivity.this, () -> layoutPromoBanner.setVisibility(View.GONE));
+                                    })
+                                    .addOnFailureListener(e -> Toast.makeText(UserSearchActivity.this, "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                        } else {
+                            android.app.Dialog dialog = new android.app.Dialog(UserSearchActivity.this);
+                            dialog.setContentView(R.layout.dialog_locked_feature);
+                            dialog.setCancelable(false);
+                            if (dialog.getWindow() != null) {
+                                dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+                            }
+
+                            TextView title = dialog.findViewById(R.id.dialogTitle);
+                            TextView message = dialog.findViewById(R.id.dialogMessage);
+                            android.widget.Button btnCancel = dialog.findViewById(R.id.btnDialogCancel);
+                            android.widget.Button btnAction = dialog.findViewById(R.id.btnDialogAction);
+
+                            title.setText("💳 Insufficient Balance");
+                            message.setText("You need at least ₹10 in your wallet to list your profile and unlock private chat. Would you like to add money now?");
+                            btnAction.setText("Add Money");
+
+                            btnCancel.setOnClickListener(v2 -> dialog.dismiss());
+                            btnAction.setOnClickListener(v2 -> {
+                                dialog.dismiss();
+                                startActivity(new Intent(UserSearchActivity.this, AddMoney.class));
+                            });
+                            dialog.show();
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                });
+    }
+
+    private double parseBalance(DataSnapshot snap, String key) {
+        DataSnapshot child = snap.child(key);
+        if (child.exists() && child.getValue() != null) {
+            try {
+                if (child.getValue(Double.class) != null) {
+                    return child.getValue(Double.class);
+                } else if (child.getValue(Long.class) != null) {
+                    return child.getValue(Long.class).doubleValue();
+                } else if (child.getValue(Integer.class) != null) {
+                    return child.getValue(Integer.class).doubleValue();
+                }
+            } catch (Exception ignored) {
+                try {
+                    return Double.parseDouble(String.valueOf(child.getValue()));
+                } catch (Exception ignored2) {}
+            }
+        }
+        return 0.0;
+    }
+
+    public static void triggerVibrationAndCongrats(android.content.Context context, Runnable onDismiss) {
+        android.os.Vibrator v = (android.os.Vibrator) context.getSystemService(android.content.Context.VIBRATOR_SERVICE);
+        if (v != null) {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                v.vibrate(android.os.VibrationEffect.createOneShot(350, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                v.vibrate(350);
+            }
+        }
+
+        android.app.Dialog dialog = new android.app.Dialog(context);
+        dialog.setContentView(R.layout.dialog_congratulations);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        }
+
+        android.widget.Button btnOk = dialog.findViewById(R.id.btnCongratsOk);
+        btnOk.setOnClickListener(v2 -> {
+            dialog.dismiss();
+            if (onDismiss != null) onDismiss.run();
+        });
+        dialog.show();
     }
 }

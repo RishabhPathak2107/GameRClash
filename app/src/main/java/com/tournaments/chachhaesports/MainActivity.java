@@ -60,12 +60,21 @@ public class MainActivity extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
 
         askNotificationPermission();
+        handleIncomingDeepLink(getIntent());
 
         img = findViewById(R.id.notification_img);
         img.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, UserSearchActivity.class);
             startActivity(intent);
         });
+
+        View fabAiAgent = findViewById(R.id.fabAiAgent);
+        if (fabAiAgent != null) {
+            fabAiAgent.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, AiAgentActivity.class);
+                startActivity(intent);
+            });
+        }
 
         AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.navigation_home,
@@ -108,12 +117,7 @@ public class MainActivity extends AppCompatActivity {
 
                         // 📱 Device ID Change / Logout Check
                         String remoteId = snapshot.child("Id").getValue(String.class);
-
-                        OSDeviceState deviceState = OneSignal.getDeviceState();
-                        String currentDeviceId = deviceState != null ? deviceState.getUserId() : null;
-                        if (TextUtils.isEmpty(currentDeviceId)) {
-                            currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
-                        }
+                        String currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
 
                         if (!TextUtils.isEmpty(remoteId) && !TextUtils.isEmpty(currentDeviceId) && !remoteId.equals(currentDeviceId)) {
                             showLoggedOutFromOtherDeviceDialog();
@@ -250,5 +254,37 @@ public class MainActivity extends AppCompatActivity {
     public void onBackPressed() {
         super.onBackPressed();
         finishAffinity();
+    }
+
+    private void handleIncomingDeepLink(Intent intent) {
+        if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
+            Uri uri = intent.getData();
+            if (uri != null) {
+                String path = uri.getPath();
+                if (path != null) {
+                    if (path.contains("wallet")) {
+                        startActivity(new Intent(this, wallet.class));
+                    } else if (path.contains("battleroyale")) {
+                        startActivity(new Intent(this, battle_royale.class));
+                    } else if (path.contains("referearn")) {
+                        startActivity(new Intent(this, refer_earn.class));
+                    } else if (path.contains("missions")) {
+                        startActivity(new Intent(this, MissionsActivity.class));
+                    } else if (path.contains("leaderboard")) {
+                        startActivity(new Intent(this, leaderboard.class));
+                    } else if (path.contains("gamercard")) {
+                        startActivity(new Intent(this, GamerCardActivity.class));
+                    } else if (path.contains("chat")) {
+                        startActivity(new Intent(this, chatMessage.class));
+                    } else if (path.contains("profile")) {
+                        startActivity(new Intent(this, profile.class));
+                    } else if (path.contains("transactions")) {
+                        startActivity(new Intent(this, transactionsActivity.class));
+                    } else if (path.contains("contact")) {
+                        startActivity(new Intent(this, contactus.class));
+                    }
+                }
+            }
+        }
     }
 }

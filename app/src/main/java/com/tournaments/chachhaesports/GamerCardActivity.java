@@ -1,9 +1,11 @@
 package com.tournaments.chachhaesports;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,12 +23,15 @@ import androidx.core.content.FileProvider;
 import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.*;
+import com.tournaments.chachhaesports.Models.txnModel;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -102,6 +107,22 @@ public class GamerCardActivity extends AppCompatActivity {
         }
 
         String currentAuthUid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        // Check if current user is listed before allowing profile inspection
+        FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Boolean isListed = snapshot.child("isListed").getValue(Boolean.class);
+                        if (isListed == null || !isListed) {
+                            showProAccessLockedDialog(currentAuthUid);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                });
+
         targetUserId = getIntent().getStringExtra("userId");
         if (targetUserId == null || targetUserId.isEmpty()) {
             targetUserId = currentAuthUid;
@@ -355,5 +376,183 @@ public class GamerCardActivity extends AppCompatActivity {
                 "🏆 Win Rate: " + String.format(Locale.getDefault(), "%.1f%%", winRate) + "\n" +
                 "💰 Total Earnings: " + totalEarnings + "\n\n" +
                 "Join Chachha Esports & Compete Now!";
+    }
+
+    private void showProAccessLockedDialog(String currentAuthUid) {
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_locked_feature);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        TextView title = dialog.findViewById(R.id.dialogTitle);
+        TextView message = dialog.findViewById(R.id.dialogMessage);
+        Button btnCancel = dialog.findViewById(R.id.btnDialogCancel);
+        Button btnAction = dialog.findViewById(R.id.btnDialogAction);
+
+        title.setText("🔒 Pro Access Required");
+        message.setText("To inspect player profiles, view advanced battle stats, and connect with elite gamers, you need to list your profile in Find Your Mates for just ₹10.");
+        btnAction.setText("List Profile (₹10)");
+
+        btnCancel.setOnClickListener(v -> {
+            dialog.dismiss();
+            finish();
+        });
+
+        btnAction.setOnClickListener(v -> {
+            dialog.dismiss();
+            showPurchaseConfirmationDialog(currentAuthUid);
+        });
+
+        dialog.show();
+    }
+
+    private void showPurchaseConfirmationDialog(String currentAuthUid) {
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_locked_feature);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        TextView title = dialog.findViewById(R.id.dialogTitle);
+        TextView message = dialog.findViewById(R.id.dialogMessage);
+        Button btnCancel = dialog.findViewById(R.id.btnDialogCancel);
+        Button btnAction = dialog.findViewById(R.id.btnDialogAction);
+
+        title.setText("⚡ Confirm Purchase");
+        message.setText("Are you sure you want to spend ₹10 from your wallet to list your profile and unlock full pro access & private chat?");
+        btnAction.setText("Confirm & Pay (₹10)");
+
+        btnCancel.setOnClickListener(v -> {
+            dialog.dismiss();
+            finish();
+        });
+
+        btnAction.setOnClickListener(v -> {
+            dialog.dismiss();
+            processListingPayment(currentAuthUid);
+        });
+
+        dialog.show();
+    }
+
+    private void processListingPayment(String currentAuthUid) {
+        FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        double deposit = parseBalance(snapshot, "deposit");
+                        double winnings = parseBalance(snapshot, "winnings");
+                        double bonus = parseBalance(snapshot, "bonus");
+                        double totalBalance = deposit + winnings + bonus;
+
+                        if (totalBalance >= 10.0) {
+                            double usedDepositForTxn = deposit >= 10.0 ? 10.0 : deposit;
+                            double usedWinningForTxn = deposit < 10.0 ? (10.0 - deposit) : 0.0;
+                            double newDeposit = deposit >= 10.0 ? deposit - 10.0 : 0.0;
+                            double newWinnings = deposit < 10.0 ? winnings - usedWinningForTxn : winnings;
+
+                            Map<String, Object> updates = new HashMap<>();
+                            updates.put("deposit", Math.max(0, newDeposit));
+                            updates.put("winnings", Math.max(0, newWinnings));
+                            updates.put("isListed", true);
+
+                            FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
+                                    .updateChildren(updates)
+                                    .addOnSuccessListener(unused -> {
+                                        DatabaseReference txnRef = FirebaseDatabase.getInstance().getReference("transactions").child(currentAuthUid);
+                                        String timestampKey = String.valueOf(System.currentTimeMillis());
+                                        String date = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(new Date());
+                                        String txnId = "FL-" + (100000 + new java.util.Random().nextInt(900000));
+                                        
+                                        txnModel txn = new txnModel(date, "Find Your Mates Profile Listing (Fee)", "10", txnId, "success");
+                                        txn.setDepositUsed(String.valueOf(usedDepositForTxn));
+                                        txn.setWinningUsed(String.valueOf(usedWinningForTxn));
+                                        txn.setBonusUsed("0.0");
+                                        txnRef.child(timestampKey).setValue(txn);
+
+                                        triggerVibrationAndCongrats();
+                                    })
+                                    .addOnFailureListener(e -> Toast.makeText(GamerCardActivity.this, "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                        } else {
+                            Dialog dialog = new Dialog(GamerCardActivity.this);
+                            dialog.setContentView(R.layout.dialog_locked_feature);
+                            dialog.setCancelable(false);
+                            if (dialog.getWindow() != null) {
+                                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                            }
+
+                            TextView title = dialog.findViewById(R.id.dialogTitle);
+                            TextView message = dialog.findViewById(R.id.dialogMessage);
+                            Button btnCancel = dialog.findViewById(R.id.btnDialogCancel);
+                            Button btnAction = dialog.findViewById(R.id.btnDialogAction);
+
+                            title.setText("💳 Insufficient Balance");
+                            message.setText("You need at least ₹10 in your wallet to list your profile and unlock pro access. Would you like to add money now?");
+                            btnAction.setText("Add Money");
+
+                            btnCancel.setOnClickListener(v -> {
+                                dialog.dismiss();
+                                finish();
+                            });
+                            btnAction.setOnClickListener(v -> {
+                                dialog.dismiss();
+                                startActivity(new Intent(GamerCardActivity.this, AddMoney.class));
+                                finish();
+                            });
+                            dialog.show();
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                });
+    }
+
+    private void triggerVibrationAndCongrats() {
+        android.os.Vibrator v = (android.os.Vibrator) getSystemService(android.content.Context.VIBRATOR_SERVICE);
+        if (v != null) {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                v.vibrate(android.os.VibrationEffect.createOneShot(350, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                v.vibrate(350);
+            }
+        }
+
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_congratulations);
+        dialog.setCancelable(false);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        Button btnOk = dialog.findViewById(R.id.btnCongratsOk);
+        btnOk.setOnClickListener(v2 -> {
+            dialog.dismiss();
+            recreate();
+        });
+        dialog.show();
+    }
+
+    private double parseBalance(DataSnapshot snap, String key) {
+        DataSnapshot child = snap.child(key);
+        if (child.exists() && child.getValue() != null) {
+            try {
+                if (child.getValue(Double.class) != null) {
+                    return child.getValue(Double.class);
+                } else if (child.getValue(Long.class) != null) {
+                    return child.getValue(Long.class).doubleValue();
+                } else if (child.getValue(Integer.class) != null) {
+                    return child.getValue(Integer.class).doubleValue();
+                }
+            } catch (Exception ignored) {
+                try {
+                    return Double.parseDouble(String.valueOf(child.getValue()));
+                } catch (Exception ignored2) {}
+            }
+        }
+        return 0.0;
     }
 }

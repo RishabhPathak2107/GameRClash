@@ -214,30 +214,13 @@ public class login extends AppCompatActivity {
     }
 
     private void waitForOneSignalIdAndProceed(String uid, int retryCount) {
-        OSDeviceState deviceState = OneSignal.getDeviceState();
-        String currentDeviceId = deviceState != null ? deviceState.getUserId() : null;
-        if (TextUtils.isEmpty(currentDeviceId)) {
-            currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
-        }
+        String currentDeviceId = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
 
         final String finalDeviceId = currentDeviceId;
 
         if (!TextUtils.isEmpty(finalDeviceId)) {
-            db.child("users").child(uid).child("Id").addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    db.child("users").child(uid).child("Id").setValue(finalDeviceId);
-                    goToMainScreen(uid);
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError error) {
-                    dialog.dismiss();
-                    Toast.makeText(login.this, "Error checking user ID", Toast.LENGTH_SHORT).show();
-                }
-            });
-        } else if (retryCount < 10) {
-            new Handler().postDelayed(() -> waitForOneSignalIdAndProceed(uid, retryCount + 1), 1000);
+            db.child("users").child(uid).child("Id").setValue(finalDeviceId);
+            goToMainScreen(uid);
         } else {
             dialog.dismiss();
             auth.signOut();

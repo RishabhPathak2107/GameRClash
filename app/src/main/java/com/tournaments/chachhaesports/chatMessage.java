@@ -1,5 +1,6 @@
 package com.tournaments.chachhaesports;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.EditText;
@@ -84,6 +85,47 @@ public class chatMessage extends AppCompatActivity {
         boolean isPrivateChat = (receiverUserId != null && !receiverUserId.isEmpty());
 
         if (isPrivateChat) {
+            FirebaseDatabase.getInstance().getReference("users").child(currentUserId)
+                    .addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            Boolean isListed = snapshot.child("isListed").getValue(Boolean.class);
+                            if (isListed == null || !isListed) {
+                                android.app.Dialog dialog = new android.app.Dialog(chatMessage.this);
+                                dialog.setContentView(R.layout.dialog_locked_feature);
+                                dialog.setCancelable(false);
+                                if (dialog.getWindow() != null) {
+                                    dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+                                }
+
+                                TextView title = dialog.findViewById(R.id.dialogTitle);
+                                TextView message = dialog.findViewById(R.id.dialogMessage);
+                                android.widget.Button btnCancel = dialog.findViewById(R.id.btnDialogCancel);
+                                android.widget.Button btnAction = dialog.findViewById(R.id.btnDialogAction);
+
+                                title.setText("🔒 Private Chat Locked");
+                                message.setText("To chat with other gamers and unlock private messaging, you need to list your profile in Find Your Mates for just ₹10.");
+                                btnAction.setText("List Profile (₹10)");
+
+                                btnCancel.setOnClickListener(v -> {
+                                    dialog.dismiss();
+                                    finish();
+                                });
+
+                                btnAction.setOnClickListener(v -> {
+                                    dialog.dismiss();
+                                    startActivity(new Intent(chatMessage.this, UserSearchActivity.class));
+                                    finish();
+                                });
+
+                                dialog.show();
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {}
+                    });
+
             String chatId;
             if (currentUserId.compareTo(receiverUserId) < 0) {
                 chatId = currentUserId + "_" + receiverUserId;
