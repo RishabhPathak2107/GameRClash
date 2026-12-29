@@ -443,14 +443,23 @@ public class GamerCardActivity extends AppCompatActivity {
                         double totalBalance = deposit + winnings + bonus;
 
                         if (totalBalance >= 10.0) {
-                            double usedDepositForTxn = deposit >= 10.0 ? 10.0 : deposit;
-                            double usedWinningForTxn = deposit < 10.0 ? (10.0 - deposit) : 0.0;
-                            double newDeposit = deposit >= 10.0 ? deposit - 10.0 : 0.0;
-                            double newWinnings = deposit < 10.0 ? winnings - usedWinningForTxn : winnings;
+                            double fee = 10.0;
+                            double usedDepositForTxn = Math.min(deposit, fee);
+                            double remainingAfterDeposit = fee - usedDepositForTxn;
+
+                            double usedWinningForTxn = Math.min(winnings, remainingAfterDeposit);
+                            double remainingAfterWinning = remainingAfterDeposit - usedWinningForTxn;
+
+                            double usedBonusForTxn = Math.min(bonus, remainingAfterWinning);
+
+                            double newDeposit = deposit - usedDepositForTxn;
+                            double newWinnings = winnings - usedWinningForTxn;
+                            double newBonus = bonus - usedBonusForTxn;
 
                             Map<String, Object> updates = new HashMap<>();
                             updates.put("deposit", Math.max(0, newDeposit));
                             updates.put("winnings", Math.max(0, newWinnings));
+                            updates.put("bonus", Math.max(0, newBonus));
                             updates.put("isListed", true);
 
                             FirebaseDatabase.getInstance().getReference("users").child(currentAuthUid)
@@ -464,7 +473,9 @@ public class GamerCardActivity extends AppCompatActivity {
                                         txnModel txn = new txnModel(date, "Find Your Mates Profile Listing (Fee)", "10", txnId, "success");
                                         txn.setDepositUsed(String.valueOf(usedDepositForTxn));
                                         txn.setWinningUsed(String.valueOf(usedWinningForTxn));
-                                        txn.setBonusUsed("0.0");
+                                        txn.setBonusUsed(String.valueOf(usedBonusForTxn));
+                                        txn.setWalletType(String.format(Locale.getDefault(), "Deposit: %.1f | Winning: %.1f | Bonus: %.1f", usedDepositForTxn, usedWinningForTxn, usedBonusForTxn));
+                                        txn.setTimestamp(System.currentTimeMillis());
                                         txnRef.child(timestampKey).setValue(txn);
 
                                         triggerVibrationAndCongrats();
