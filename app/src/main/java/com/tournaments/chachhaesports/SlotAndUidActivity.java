@@ -492,9 +492,9 @@ public class SlotAndUidActivity extends AppCompatActivity {
             public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot currentData) {
                 if (committed) {
                     Map<String, Object> updates = new HashMap<>();
-                    updates.put("/users/" + userId + "/deposit", roundToTwoDecimals(usedDeposit));
-                    updates.put("/users/" + userId + "/winnings", roundToTwoDecimals(usedWinnings));
-                    updates.put("/users/" + userId + "/bonus", roundToTwoDecimals(usedBonus));
+                    updates.put("/users/" + userId + "/deposit", roundToTwoDecimals(newDeposit));
+                    updates.put("/users/" + userId + "/winnings", roundToTwoDecimals(newWinnings));
+                    updates.put("/users/" + userId + "/bonus", roundToTwoDecimals(newBonus));
                     updates.put("/users/" + userId + "/joinedMatchIds/" + matchId, true);
 
                     FirebaseDatabase.getInstance().getReference().updateChildren(updates)
