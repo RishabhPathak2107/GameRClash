@@ -74,27 +74,27 @@ public class MissionsActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (!snapshot.exists()) return;
 
-                long matchesPlayed = snapshot.child("matches_played").getValue(Long.class) != null ? snapshot.child("matches_played").getValue(Long.class) : 0;
-                long matchesWon = snapshot.child("matches_won").getValue(Long.class) != null ? snapshot.child("matches_won").getValue(Long.class) : 0;
-                long top3Finishes = snapshot.child("top3_finishes").getValue(Long.class) != null ? snapshot.child("top3_finishes").getValue(Long.class) : 0;
-                long kills = snapshot.child("kills").getValue(Long.class) != null ? snapshot.child("kills").getValue(Long.class) : 0;
-                long totalCoins = snapshot.child("total_coins").getValue(Long.class) != null ? snapshot.child("total_coins").getValue(Long.class) : 0;
-
                 DataSnapshot missionsSnap = snapshot.child("missions");
+
+                long matchesPlayed = missionsSnap.child("matches_played").getValue(Long.class) != null ? missionsSnap.child("matches_played").getValue(Long.class) : 0;
+                long matchesWon = missionsSnap.child("rank1").getValue(Long.class) != null ? missionsSnap.child("rank1").getValue(Long.class) : 0;
+                long top3Finishes = missionsSnap.child("rank3").getValue(Long.class) != null ? missionsSnap.child("rank3").getValue(Long.class) : 0;
+                long kills = missionsSnap.child("kills").getValue(Long.class) != null ? missionsSnap.child("kills").getValue(Long.class) : 0;
+                long dailyCoins = missionsSnap.child("daily_coins").getValue(Long.class) != null ? missionsSnap.child("daily_coins").getValue(Long.class) : 0;
 
                 missionList.clear();
 
                 // Define 10 Missions
-                missionList.add(createMission("play_1st_match", "First Blood", "Play your 1st Tournament Match", 5.0, 1, (int) matchesPlayed, missionsSnap));
-                missionList.add(createMission("play_10_matches", "Veteran Warrior", "Play 10 Tournament Matches", 10.0, 10, (int) matchesPlayed, missionsSnap));
-                missionList.add(createMission("play_50_matches", "Century Grinder", "Play 50 Tournament Matches", 20.0, 50, (int) matchesPlayed, missionsSnap));
-                missionList.add(createMission("win_1st_match", "Champion Mindset", "Achieve Rank 1 in any match", 5.0, 1, (int) matchesWon, missionsSnap));
-                missionList.add(createMission("top_3_finish", "Podium Finisher", "Achieve Top 3 in any match", 3.0, 1, (int) top3Finishes, missionsSnap));
-                missionList.add(createMission("kills_10", "Assassin", "Score a total of 10 Kills across matches", 5.0, 10, (int) kills, missionsSnap));
-                missionList.add(createMission("kills_50", "Killing Machine", "Score a total of 50 Kills across matches", 20.0, 50, (int) kills, missionsSnap));
+                missionList.add(createMission("play_1st_match", "First Blood", "Play your 1st Tournament Match", 1.0, 1, (int) matchesPlayed, missionsSnap));
+                missionList.add(createMission("play_10_matches", "Veteran Warrior", "Play 10 Tournament Matches", 5.0, 10, (int) matchesPlayed, missionsSnap));
+                missionList.add(createMission("play_50_matches", "Century Grinder", "Play 50 Tournament Matches", 10.0, 50, (int) matchesPlayed, missionsSnap));
+                missionList.add(createMission("win_1st_match", "Champion Mindset", "Achieve Rank 1 in any match", 2.0, 1, (int) matchesWon, missionsSnap));
+                missionList.add(createMission("top_3_finish", "Podium Finisher", "Achieve Top 3 in 1 match", 1.0, 1, (int) top3Finishes, missionsSnap));
                 missionList.add(createMission("top_10_finishes", "Elite Finalist", "Achieve Top 3 in 3 matches", 5.0, 3, (int) top3Finishes, missionsSnap));
-                missionList.add(createMission("coins_500", "Coin Collector", "Earn 500 total coins", 25.0, 500, (int) totalCoins, missionsSnap));
-                missionList.add(createMission("coins_2000", "High Roller", "Earn 2,000 total coins", 100.0, 2000, (int) totalCoins, missionsSnap));
+                missionList.add(createMission("kills_10", "Assassin", "Score a total of 10 Kills across matches", 2.0, 10, (int) kills, missionsSnap));
+                missionList.add(createMission("kills_50", "Killing Machine", "Score a total of 50 Kills across matches", 5.0, 50, (int) kills, missionsSnap));
+                missionList.add(createMission("coins_500", "Coin Collector", "Earn 500 daily coins", 25.0, 500, (int) dailyCoins, missionsSnap));
+                missionList.add(createMission("coins_2000", "High Roller", "Earn 2,000 daily coins", 100.0, 2000, (int) dailyCoins, missionsSnap));
 
                 adapter.notifyDataSetChanged();
             }

@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RadioButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -48,19 +49,29 @@ public class SlotAdapter extends RecyclerView.Adapter<SlotAdapter.SlotViewHolder
         boolean isTaken = takenSlots.contains(slotNumber);
         boolean isSelected = (selectedSlot == slotNumber);
 
+        if (holder.radioSlot != null) {
+            holder.radioSlot.setChecked(isSelected);
+        }
+
         if (isTaken) {
-            holder.tvSlot.setBackgroundColor(Color.parseColor("#E2E8F0"));
-            holder.tvSlot.setTextColor(Color.parseColor("#94A3B8"));
+            holder.itemView.setBackgroundColor(Color.parseColor("#1E293B"));
+            holder.tvSlot.setTextColor(Color.parseColor("#64748B"));
+            holder.tvSlotStatus.setText("Booked");
+            holder.tvSlotStatus.setTextColor(Color.parseColor("#EF4444"));
             holder.itemView.setEnabled(false);
-            holder.itemView.setAlpha(0.5f);
+            holder.itemView.setAlpha(0.4f);
         } else if (isSelected) {
-            holder.tvSlot.setBackgroundColor(Color.parseColor("#10B981"));
+            holder.itemView.setBackgroundColor(Color.parseColor("#10B981"));
             holder.tvSlot.setTextColor(Color.WHITE);
+            holder.tvSlotStatus.setText("Selected");
+            holder.tvSlotStatus.setTextColor(Color.WHITE);
             holder.itemView.setEnabled(true);
             holder.itemView.setAlpha(1.0f);
         } else {
-            holder.tvSlot.setBackgroundColor(Color.parseColor("#FFFFFF"));
-            holder.tvSlot.setTextColor(Color.parseColor("#1E293B"));
+            holder.itemView.setBackgroundColor(Color.parseColor("#111827"));
+            holder.tvSlot.setTextColor(Color.parseColor("#FFFFFF"));
+            holder.tvSlotStatus.setText("Available");
+            holder.tvSlotStatus.setTextColor(Color.parseColor("#00FFFF"));
             holder.itemView.setEnabled(true);
             holder.itemView.setAlpha(1.0f);
         }
@@ -88,11 +99,14 @@ public class SlotAdapter extends RecyclerView.Adapter<SlotAdapter.SlotViewHolder
     }
 
     public static class SlotViewHolder extends RecyclerView.ViewHolder {
-        TextView tvSlot;
+        TextView tvSlot, tvSlotStatus;
+        RadioButton radioSlot;
 
         public SlotViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSlot = itemView.findViewById(R.id.tvSlot);
+            tvSlotStatus = itemView.findViewById(R.id.tvSlotStatus);
+            radioSlot = itemView.findViewById(R.id.radioSlot);
         }
     }
 }

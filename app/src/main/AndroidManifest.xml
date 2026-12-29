@@ -243,6 +243,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".SlotAndUidActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".signup"
             android:colorMode="hdr"
             android:exported="false"

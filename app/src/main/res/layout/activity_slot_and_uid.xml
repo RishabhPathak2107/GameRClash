@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B1019">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#0B1019"
+        android:elevation="0dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="4dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/back_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:padding="10dp"
+                android:contentDescription="Back"
+                android:src="@drawable/arrow_white"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="MATCH REGISTRATION"
+                android:textColor="#F1F3F6"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+        </RelativeLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- Main Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="10dp">
+
+        <!-- Page Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Secure Your Spot"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Enter your player details and select an available tournament slot."
+            android:textColor="#8995A7"
+            android:textSize="12sp"
+            android:lineSpacingExtra="3dp"/>
+
+        <!-- UID Section Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="16dp"
+                android:background="#D6B96C"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:text="PLAYER INFORMATION"
+                android:textColor="#D6B96C"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"/>
+
+        </LinearLayout>
+
+        <!-- UID Inputs -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="#151E2C">
+
+            <EditText
+                android:id="@+id/etUid1"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#202C3D"
+                android:hint="Player 1  |  Enter Game UID"
+                android:inputType="number"
+                android:maxLength="15"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8491A3"
+                android:textSize="13sp"
+                android:singleLine="true"/>
+
+            <EditText
+                android:id="@+id/etUid2"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="9dp"
+                android:background="#202C3D"
+                android:hint="Player 2  |  Enter Game UID"
+                android:inputType="number"
+                android:maxLength="15"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8491A3"
+                android:textSize="13sp"
+                android:singleLine="true"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/etUid3"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="9dp"
+                android:background="#202C3D"
+                android:hint="Player 3  |  Enter Game UID"
+                android:inputType="number"
+                android:maxLength="15"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8491A3"
+                android:textSize="13sp"
+                android:singleLine="true"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/etUid4"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="9dp"
+                android:background="#202C3D"
+                android:hint="Player 4  |  Enter Game UID"
+                android:inputType="number"
+                android:maxLength="15"
+                android:paddingHorizontal="14dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8491A3"
+                android:textSize="13sp"
+                android:singleLine="true"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <!-- Slot Selection Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="3dp"
+                android:layout_height="16dp"
+                android:background="#D6B96C"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="SELECT YOUR SLOT"
+                android:textColor="#D6B96C"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose one"
+                android:textColor="#8491A3"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+        <!-- Slots RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSlots"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp"
+            android:background="#151E2C"
+            android:padding="10dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"/>
+
+    </LinearLayout>
+
+    <!-- Bottom Action Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="18dp"
+        android:background="#111A27"
+        android:elevation="10dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="7dp"
+            android:backgroundTint="#263449"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#D4DCE7"
+            android:textSize="13sp"
+            android:stateListAnimator="@null"
+            android:elevation="0dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnDone"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1.5"
+            android:layout_marginStart="7dp"
+            android:backgroundTint="#D6B96C"
+            android:text="Confirm &amp; Join"
+            android:textAllCaps="false"
+            android:textColor="#111827"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:stateListAnimator="@null"
+            android:elevation="0dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

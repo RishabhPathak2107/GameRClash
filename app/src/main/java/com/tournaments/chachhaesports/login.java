@@ -28,6 +28,7 @@ import com.google.firebase.auth.*;
 import com.google.firebase.database.*;
 import com.onesignal.OneSignal;
 import com.onesignal.OSDeviceState;
+import com.tournaments.chachhaesports.utils.AppUpdateHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -58,6 +59,9 @@ public class login extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
         getSupportActionBar().hide();
+
+        // 🔄 Force App Update Check
+        AppUpdateHelper.checkAppUpdate(this);
 
         btnLogin = findViewById(R.id.btnLogin);
         btnSignUp = findViewById(R.id.btnSignup);
@@ -220,6 +224,13 @@ public class login extends AppCompatActivity {
 
         if (!TextUtils.isEmpty(finalDeviceId)) {
             db.child("users").child(uid).child("Id").setValue(finalDeviceId);
+
+            // 🔔 Save OneSignal Player ID in Database
+            OSDeviceState deviceState = OneSignal.getDeviceState();
+            if (deviceState != null && !TextUtils.isEmpty(deviceState.getUserId())) {
+                db.child("users").child(uid).child("onesignalId").setValue(deviceState.getUserId());
+            }
+
             goToMainScreen(uid);
         } else {
             dialog.dismiss();

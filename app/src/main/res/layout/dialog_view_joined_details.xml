@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="310dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:padding="22dp"
+    android:background="#111827"
+    android:elevation="16dp">
+
+    <!-- Header -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MATCH CONFIRMED"
+        android:textColor="#D6B96C"
+        android:textSize="11sp"
+        android:letterSpacing="0.16"
+        android:textStyle="bold"
+        android:gravity="center"/>
+
+    <TextView
+        android:id="@+id/tvJoinedTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:text="You're In!"
+        android:textColor="#FFFFFF"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:gravity="center"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Your match entry details are ready."
+        android:textColor="#929BAA"
+        android:textSize="12sp"
+        android:gravity="center"/>
+
+    <!-- Details Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#1B2638">
+
+        <!-- Slot -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="YOUR SLOT NUMBER"
+            android:textColor="#8996A8"
+            android:textSize="10sp"
+            android:letterSpacing="0.12"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvJoinedSlot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="# 01"
+            android:textColor="#D6B96C"
+            android:textSize="25sp"
+            android:textStyle="bold"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="#344154"/>
+
+        <!-- IGN -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IN-GAME NAME"
+            android:textColor="#8996A8"
+            android:textSize="10sp"
+            android:letterSpacing="0.12"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvJoinedIgn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Player Name"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnJoinedOk"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="22dp"
+        android:backgroundTint="#D6B96C"
+        android:text="GOT IT"
+        android:textColor="#111827"
+        android:textSize="13sp"
+        android:letterSpacing="0.08"
+        android:textStyle="bold"
+        android:stateListAnimator="@null"
+        android:elevation="0dp"/>
+
+</LinearLayout>

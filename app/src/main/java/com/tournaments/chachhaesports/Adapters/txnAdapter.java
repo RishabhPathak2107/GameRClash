@@ -65,7 +65,7 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         String cleanAmountStr = cleanAmountText(model.getAmount());
 
         // Amount + icon (credit / debit)
-        holder.amount.setText((isSub ? "- " : "+ ") + cleanAmountStr);
+        holder.amount.setText(cleanAmountStr);
         applyDirectionStyle(holder.iconCard, holder.icon, holder.amount, isSub);
 
         // Status chip
@@ -163,7 +163,7 @@ public class txnAdapter extends RecyclerView.Adapter<txnAdapter.holder> {
         Button btnClose = dialogView.findViewById(R.id.btnCloseDialog);
 
         // Amount + hero icon
-        tvDialogAmount.setText((isSub ? "- " : "+ ") + cleanAmount);
+        tvDialogAmount.setText(cleanAmount);
         applyDirectionStyle(cardDialogIcon, tvDialogIcon, tvDialogAmount, isSub);
 
         tvDialogReason.setText(model.getReason() != null ? model.getReason() : "Transaction");

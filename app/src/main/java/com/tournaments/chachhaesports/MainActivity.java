@@ -35,6 +35,7 @@ import com.onesignal.OSDeviceState;
 import com.onesignal.OneSignal;
 import com.tournaments.chachhaesports.Models.UserModel;
 import com.tournaments.chachhaesports.databinding.ActivityMainBinding;
+import com.tournaments.chachhaesports.utils.AppUpdateHelper;
 
 import java.util.Locale;
 
@@ -52,6 +53,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // 🔄 Force App Update Check
+        AppUpdateHelper.checkAppUpdate(this);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -122,6 +126,17 @@ public class MainActivity extends AppCompatActivity {
                         if (!TextUtils.isEmpty(remoteId) && !TextUtils.isEmpty(currentDeviceId) && !remoteId.equals(currentDeviceId)) {
                             showLoggedOutFromOtherDeviceDialog();
                             return;
+                        }
+
+                        // 🔔 Save/Refresh OneSignal Player ID in Database
+                        if (auth.getUid() != null) {
+                            OSDeviceState deviceState = OneSignal.getDeviceState();
+                            if (deviceState != null && !TextUtils.isEmpty(deviceState.getUserId())) {
+                                FirebaseDatabase.getInstance().getReference("users")
+                                        .child(auth.getUid())
+                                        .child("onesignalId")
+                                        .setValue(deviceState.getUserId());
+                            }
                         }
 
                         UserModel userModel = snapshot.getValue(UserModel.class);

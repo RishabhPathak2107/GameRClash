@@ -80,5 +80,6 @@ dependencies {
     implementation ("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("com.google.firebase:firebase-storage:21.0.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("org.jsoup:jsoup:1.17.2")
 
 }

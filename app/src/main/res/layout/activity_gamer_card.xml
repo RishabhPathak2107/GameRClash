@@ -205,7 +205,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="PRIMARY ROLE"
-                            android:textColor="#94A3B8"
+                            android:textColor="#6B7280"
                             android:textSize="9sp"
                             android:textStyle="bold" />
 
@@ -215,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Rusher"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#111827"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -236,7 +236,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="IN-GAME NAME"
-                            android:textColor="#94A3B8"
+                            android:textColor="#6B7280"
                             android:textSize="9sp"
                             android:textStyle="bold" />
 
@@ -246,7 +246,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Not Set"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#111827"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>

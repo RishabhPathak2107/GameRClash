@@ -292,11 +292,8 @@ public class GamerCardActivity extends AppCompatActivity {
                             .into(cardProfileImg);
                 }
 
-                // 2. Read Statistics for Selected Game Mode (`game_stats/{currentMode}` with fallback to root)
+                // 2. Read Statistics for Selected Game Mode (Strictly `game_stats/{currentMode}`, no root fallback)
                 DataSnapshot statsSnap = snapshot.child("game_stats").child(currentMode);
-                if (!statsSnap.exists()) {
-                    statsSnap = snapshot; // Fallback to root user stats if game-specific stats don't exist yet
-                }
 
                 Long matches = statsSnap.child("matches_played").getValue(Long.class);
                 long matchesPlayed = matches != null ? matches : 0;
@@ -314,9 +311,6 @@ public class GamerCardActivity extends AppCompatActivity {
                 long totalKills = kills != null ? kills : 0;
 
                 Object prizeObj = statsSnap.child("total_prize_earned").getValue();
-                if (prizeObj == null) {
-                    prizeObj = snapshot.child("total_coins").getValue();
-                }
                 double totalEarnings = 0;
                 if (prizeObj != null) {
                     try {

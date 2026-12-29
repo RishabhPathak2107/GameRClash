@@ -69,6 +69,12 @@ public class AiAgentActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbar);
         if (getSupportActionBar() != null) getSupportActionBar().hide();
 
+        int statusBarHeight = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        if (statusBarHeight > 0) {
+            toolbar.setPadding(0, getResources().getDimensionPixelSize(statusBarHeight), 0, 0);
+            toolbar.setClipToPadding(false);
+        }
+
         recyclerView = findViewById(R.id.recyclerViewMessages);
         messageInput = findViewById(R.id.messageInput);
         sendButton = findViewById(R.id.sendButton);

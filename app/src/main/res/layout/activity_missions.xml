@@ -32,10 +32,9 @@
                 android:layout_centerInParent="true"
                 android:fontFamily="sans-serif-black"
                 android:letterSpacing="0.05"
-                android:text="MISSIONS &amp; REWARDS"
+                android:text="DAILY MISSIONS"
                 android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="16sp"/>
 
         </RelativeLayout>
     </androidx.appcompat.widget.Toolbar>

@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tvSlot"
-    android:layout_width="match_parent"
-    android:layout_height="44dp"
-    android:background="@drawable/box_bg"
-    android:layout_margin="4dp"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="64dp"
+    android:layout_height="68dp"
+    android:orientation="vertical"
     android:gravity="center"
-    android:text="1"
-    android:textColor="#1E293B"
-    android:textSize="14sp"
-    android:textStyle="bold" />
+    android:padding="4dp"
+    android:layout_margin="5dp"
+    android:layout_gravity="center"
+    android:background="#202C3D">
+
+    <!-- Slot Number -->
+    <TextView
+        android:id="@+id/tvSlot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="01"
+        android:textColor="#FFFFFF"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:gravity="center"/>
+
+    <!-- Status -->
+    <TextView
+        android:id="@+id/tvSlotStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Available"
+        android:textColor="#69C99A"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:maxLines="1"/>
+
+    <!-- Existing Selection Radio -->
+    <RadioButton
+        android:id="@+id/radioSlot"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"/>
+
+</LinearLayout>
